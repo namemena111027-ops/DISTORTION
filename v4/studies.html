@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動態字研究 · DISTORTION IV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0d;color:#f6efdf;font-family:Arial,'PingFang TC',sans-serif}
+a{color:inherit;text-underline-offset:5px}
+header,footer{margin:10vh auto;padding:0 6vw;max-width:1340px}
+h1{font:600 clamp(40px,7vw,116px)/1.2 'Songti TC',serif;margin:7vh 0 2vh}
+p{font-size:clamp(16px,1.3vw,21px);line-height:1.85;max-width:39em;text-wrap:pretty}
+small,.back{font:13px/2 monospace;letter-spacing:.05em}
+.back{position:fixed;z-index:4;right:3vw;top:2vh;background:#0d0d0d;padding:5px 12px}
+section{height:195svh;border-top:1px solid #767066}
+article{height:100svh;position:sticky;top:0;display:grid;grid-template-columns:59% 41%;align-items:center;padding:5vw 4vw;gap:0}
+.art{position:relative;height:min(72svh,48vw);isolation:isolate;display:grid;place-items:center;background:#f9f1df;color:black;overflow:hidden;container-type:inline-size;touch-action:pan-y pinch-zoom;user-select:none}
+section:nth-child(3n+2) .art{background:#932522;color:#fff4de}
+section:nth-child(3n+3) .art{background:black;color:#fff4de}
+article>div+div{padding:0 4vw}
+h2{font:600 clamp(22px,3vw,60px)/1.2 'Songti TC',serif;margin:2vh 0}
+b,i,.stack,em{position:absolute;font:700 16cqw/1 Arial,sans-serif;white-space:pre;letter-spacing:-.075em;display:block}
+i{font-size:10cqw}
+em{font:600 2.5cqw/1 monospace}
+img{display:block;position:absolute;object-fit:cover;width:23%;height:44%;-webkit-user-drag:none}
+.bar{bottom:0;left:0;height:4px;width:100%;background:currentColor;transform-origin:left}
+.art:focus-visible{outline:3px solid #ef7063}
+aside{color:#d8c9b4;font:14px/1.7 monospace}
+@media(max-aspect-ratio:1/1){
+ article{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3svh;padding:3vw 5vw}
+ .art{height:43svh}article>div+div{padding:0}p{margin:1vh 0}
+}
+@media(max-height:630px){article{padding:3vw}h2{font-size:20px}p,aside,small{font-size:14px;line-height:1.45}}
+@media(prefers-reduced-motion:reduce),(max-height:410px),(max-width:340px){section,article{height:auto}article{position:static;padding-block:10svh}}
+</style>
+<a class="back" href="./">↖ DISTORTION IV</a>
+<header><small>TYPE IN MOTION　/　16 STUDIES</small><h1>動態字研究</h1>
+<p>同一句話，先看見哪幾個字，會改變我們以為自己讀到了什麼。往下捲動試看，往上倒放。也可以在版面上橫移手指、滑鼠，或聚焦後按左右鍵。</p>
+<p>取材自 <a href="https://save.design/elements/text-animation">Save.Design</a> 分類頁可見的十六則預覽與摘要。每則用本作的字和圖重新編排，保留可辨認的動作關係。下方說明是設計分析與實驗取捨。未取得完整會員影片或原站程式碼，沒有量測原作時長與曲線。</p></header>
+<main></main><footer><a href="./">回到《我很樂意。》</a>　　 <a href="#">回到頁首 ↑</a></footer>
+<script>
+const urls=["https://save.design/element/237caad0-aa2f-49c9-a3fe-b96d7966e3f6","https://save.design/element/bc14cba8-a94a-44c8-a522-6fbe8b20ff3f","https://save.design/element/4de8830b-76bf-4979-8b04-0e94db62cb31","https://save.design/element/5d27009c-e33d-4102-8bc5-3ce8f93b8c81","https://save.design/element/672851f9-7802-4934-9136-79095675ecb1","https://save.design/element/68839758-f72d-4077-8969-8c6f3b1778fd","https://save.design/element/43caa071-37e6-40de-92b2-e6c675ad4112","https://save.design/element/0b0d0976-c8c6-474c-a3c9-28844438b30d","https://save.design/element/7257df50-f7bd-401a-9e21-2284b900497e","https://save.design/element/8a195fc9-56ff-45ed-8672-8eaca534b9ff","https://save.design/element/8b3b5d0f-f01a-4886-ba05-93b0c722613a","https://save.design/element/5b70455a-1d1f-4d1d-b252-7c5b01c86c9b","https://save.design/element/73e2000d-573c-4dd1-a52d-95468299f65e","https://save.design/element/91b39d43-bc96-447c-b10a-4dd91d03e53b","https://save.design/element/acb57182-95e7-48a1-96c1-1def8dfde362","https://save.design/element/bc24e796-b091-4c00-8c09-55fb4c913c88"]
+const cases=[
+['superplay.co','字後的爆發','文字放大讓出中心，圖像沿半徑離場。視線先集中再分散。把觸發點換成句號，句子結束以後，證物才出現。','中心放大 → 圖片分岔。避免蓋住正文。'],
+['contentarchitecture.dev','同心異讀','環文旋轉時，讀者傾向追隨外圈。左右反色讓同一排字跨過邊界，最後拆成矩陣。','兩圈反向 → 逐列散開。小字只做節奏。'],
+['softle.app','字的容器','邊界縮窄，字腹向上擠，靠邊的字先變形。用局部縮放近似受壓的字形，沒有模擬軟體碰撞。','側牆收緊 → 字身代償 → 鬆開。'],
+['veryworkinprogress.com','拖出的殘句','拖曳讓筆畫向鄰近位置延伸。把同一行切成窄片，距離手指越近，位移越大。','橫移焦點，觀察切片。只在短標題上使用。'],
+['heyadamdesign.co','名字落款','先拉長署名，再把每個字送到標題位置。起點和落點共用同一組字，讀者認得移動中的名字。','拉伸 → 各字依序下落。省略假載入。'],
+['des.obys.agency','聚字成章','散置的字先墜入同一堆，再依次歸位。用預排的角度和路徑模擬堆疊，最後變成刊頭。','墜落 → 短暫失序 → 向上排正。'],
+['callmelord.com','紙後有字','疊圖先佔據中心，文字從後面分向上下。先讀圖或先讀標題，得到的線索不同。','圖像放大 → 散開 → 標題現身。'],
+['glopworld.com','沉積','碎點從指尖落在詞上，讓經過的位置留下記號。這裡把路徑固定在字面，倒捲就能撤回。','沿文字移動 → 墨屑落到字頂。'],
+['outlina.ai','改一個詞','句子的兩端保持連續，中央詞上下換位，外框跟著字數伸縮。觀者能辨認哪一部分被改寫。','到場 → 自願到場 → 同意。'],
+['333southwabash.com','標題隧道','重複字列在不同深度滑過。同一句話佔據整個視野，很容易被誤讀成多個來源。','近大遠小 → 依深度穿越。'],
+['duo-studio.co','局部反相','移動的視窗同時顯影、反轉字色。字的位置不動，取景才是變項。','在字面橫移，查看笑容以外的地方。'],
+['superlocaldesign.com','點陣散場','先逐段打出點陣字，再將點放大成一群帶照片的圓片。把閱讀距離從標語推近到單一面孔。','打字 → 放大圓片 → 展開景深。'],
+['zaro.ai','輪廓失效','游標附近的細線被亮格取代。發亮區域雖然更吸睛，也使原本的字變得難讀。','沿字移動，局部挖空再填格。'],
+['theneue.academy','紙縫','固定的標題從細線後露出，上下紙面向兩側退。中線最早曝光，先看見的筆畫有時會誤導。','細線 → 分紙 → 完整標題。'],
+['casamomo.at','詞留在原處','近景移動快、遠景移動慢，中央標題維持位置。讓不同圖像經過同一句斷言，檢查它是否還成立。','前後層穿越 → 留下固定結語。'],
+['datdo.info','字的剖面','掃過實心字時，字骨和控制柄逐步顯露。此處以自訂曲線字 D 的實際控制點示範排版如何被製造。','實心 → 輪廓 → 貝茲控制柄。']]
+const clamp=x=>Math.max(0,Math.min(1,x)),s=(x,a=0,b=1)=>{const z=clamp((x-a)/(b-a));return z*z*(3-2*z)}
+const studies=cases.map(([site,name,desc,note],i)=>{
+ const section=document.createElement('section')
+ section.innerHTML='<article><div class="art" tabindex="0" role="group" aria-label="'+name+'，左右鍵改變進度"></div><div><small>'+String(i+1).padStart(2,'0')+'　／　<a href="'+urls[i]+'">'+site+' ↗</a></small><h2>'+name+'</h2><p>'+desc+'</p><aside>'+note+'</aside></div></article>'
+ document.querySelector('main').append(section)
+ const art=section.querySelector('.art')
+ const add=(text='',css='',tag='b')=>{const e=document.createElement(tag);e.textContent=text;e.style.cssText=css;art.append(e);return e}
+ const mult=(n,fn)=>Array.from({length:n},(_,j)=>fn(j))
+ const picture=j=>{let m=add('','','img');m.src='../v2/plates/'+['06','07','03','04','10','01','11','08'][j%8]+'.webp';m.alt='';m.loading='lazy';return m}
+ const shift=(e,x=0,y=0,z=1,r=0,o=1)=>{e.style.transform='translate('+x+'cqw,'+y+'cqw) rotate('+r+'deg) scale('+z+')';e.style.opacity=o}
+ const word=(w,fn)=>mult(w.length,j=>add(w[j],fn?.(j)||'','i'))
+ const ink='color:transparent;-webkit-text-stroke:1px #ffefe0;'
+ let render
+ if(i===0){
+ const title=add('AGREED'),dot=add('','width:3cqw;height:3cqw;border-radius:100%;background:#a02b23'),pics=mult(8,picture)
+ render=p=>{let q=s(p,.4,1);shift(title,0,0,1+2*s(p,0,.48),0,1-s(p,.15,.46));shift(dot,0,0,2*s(p,.22,.43)-q);pics.forEach((e,j)=>shift(e,38*q*Math.cos(j*.7854),28*q*Math.sin(j*.7854),q*.55,q*(j*45+5)))}
+ }else if(i===1){
+ add('','inset:0 0 0 50%;background:#0d0d0d')
+ const letters=mult(56,j=>add('ATTEND • '[j%9],'font-size:4cqw','i'))
+ render=p=>letters.forEach((e,j)=>{let q=s(p,.46+.018*(j%8),1),a=(j%28)*Math.PI/14+p*(j<28?3:-3),d=j<28?29:20;shift(e,(1-q)*d*Math.sin(a)+q*(j%8-3.5)*8,(q-1)*d*Math.cos(a)+q*(Math.floor(j/8)-3)*8,1,a*57.296*(1-q))})
+ }else if(i===2){
+ const letters=word('NORMAL',()=>ink+'font-size:18cqw'),wall=add('','height:60%;border-inline:2px solid #c64435')
+ render=p=>{let q=Math.sin(p*Math.PI);wall.style.width=(88-51*q)+'%';letters.forEach((e,j)=>e.style.transform='translateX('+((j-2.5)*(14-8.5*q))+'cqw) scale('+(1-.6*q)+','+(1+q*(.95+.12*Math.abs(j-2.5)))+')')}
+ }else if(i===3){
+ const bits=mult(64,j=>add('TRUTH','font-size:23cqw;clip-path:inset(0 '+(63-j)*1.5625+'% 0 '+j*1.5625+'%)'))
+ render=p=>bits.forEach((e,j)=>{let v=(j-80*p+8)/7;shift(e,0,17*v*Math.exp(-v*v))})
+ }else if(i===4||i===5){
+ const letters=word('DISTORTION')
+ render=p=>letters.forEach((e,j)=>{let q=s(p,.24+j*.046,.56+j*.046),x=8.1*(j-4.5)
+ if(i===4)e.style.transform='translate('+x+'cqw,'+(-15+31*q)+'cqw) scaleY('+(1+2*Math.sin(Math.PI*s(p,0,.75))*(1-q))+')'
+ else{let a=s(p,.016*j,.22+.018*j)-s(p,.5+.02*j,.79+.02*j)
+ shift(e,x*(1-a)+Math.sin(j*11)*12*a,-21+35*a+Math.cos(j*7)*6*a,1+.52*a,99*Math.sin(j*3.6)*a)}
+ })
+ }else if(i===6){
+ const title=[add('WHO'),add('DECIDES?')],pics=mult(4,picture)
+ render=p=>{let q=s(p,.38,.96);title.forEach((e,j)=>shift(e,0,(j?1:-1)*20*q,.45+.55*q,0,q));pics.forEach((e,j)=>shift(e,(j-1.5)*20*q,0,s(p,j*.055,.38+j*.045)*(.97-.36*q),(j-1.5)*(6+q*4)))}
+ }else if(i===7){
+ add('PRAISE');const specks=mult(70,j=>add('','width:1cqw;height:1cqw;background:'+(j%2?'#f2e2c5':'black')))
+ render=p=>specks.forEach((e,j)=>{let q=clamp((p-j*.011)*5);shift(e,(j-35)*.82+Math.sin(j)*.7,-28+22*q*q-j%4*.8,1,90*q,q>0?1:0)})
+ }else if(i===8){
+ const outer=add('','overflow:hidden;border:1px solid;border-radius:8cqw;height:14cqw;display:grid;place-items:center'),words=['到場','自願到場','同意'].map(v=>{let el=add(v,'letter-spacing:0','i');outer.append(el);return el}),prefix=add('我','', 'i'),suffix=add('。','','i')
+ render=p=>{const n=s(p,.12,.42)+s(p,.58,.88),w=27+20*(1-Math.abs(n-1));outer.style.width=w+'cqw';words.forEach((e,j)=>shift(e,0,(j-n)*15,1,0,1-clamp(Math.abs(j-n))));shift(prefix,-w/2-9);shift(suffix,w/2+9)}
+
+ }else if(i===9){
+ const tunnel=mult(9,j=>add('THEY SAID','font-size:12cqw;'+(j%2?'color:transparent;-webkit-text-stroke:1px black;':'')))
+ render=p=>tunnel.forEach((e,j)=>{let d=j/8+p-.55;shift(e,Math.sin(d*9)*17,(d-.49)*57,.04+.34/Math.max(.02,1-d),0,s(d,0,.29)*(1-s(d,.82,1)))})
+ }else if(i===10){
+ add('SMILE','color:white');let photo=picture(0),word=add('SMILE','color:black;mix-blend-mode:difference')
+ photo.style.cssText='width:100%;height:100%;object-position:50% 20%';word.style.color='white'
+ render=p=>{photo.style.clipPath='inset(15% '+(74-74*p)+'% 15% '+74*p+'%)';word.style.clipPath=photo.style.clipPath}
+ }else if(i===11){
+ const title=add('ALL','font-size:28cqw;background:radial-gradient(circle,#fff5dc 47%,transparent 50%) 0 0/1.35cqw 1.35cqw;background-clip:text;color:transparent'),pics=mult(23,j=>{let a=picture(j);a.style.cssText='width:12%;height:auto;aspect-ratio:1;border-radius:100%';return a})
+ render=p=>{title.style.clipPath='inset(0 '+(100-100*s(p,0,.4))+'% 0 0)';title.style.opacity=1-s(p,.43,.6);pics.forEach((e,j)=>{let q=s(p,.4+(j%5)*.035,.82+(j%5)*.04);shift(e,Math.cos(j*2.4)*q*(17+j),Math.sin(j*2.4)*q*(8+j),q*(.5+j%3*.44),36*q)})}
+ }else if(i===12){
+ const title=add('LABEL','color:transparent;-webkit-text-stroke:1px black;font-size:24cqw'),bits=mult(86,j=>add('','background:#ad2219;box-shadow:0 0 5px #f6483c;width:1.1cqw;height:1.1cqw'))
+ render=p=>{let x=p*124-12;title.style.clipPath='polygon(0 0,'+(x-9)+'% 0,'+(x-9)+'% 100%,'+(x+9)+'% 100%,'+(x+9)+'% 0,100% 0,100% 100%,0 100%)';bits.forEach((e,j)=>shift(e,x-50+Math.sin(j*72)*7,Math.cos(43*j)*8,1,0,s(p,0,.2)*(1-s(p,.8,1))))}
+ }else if(i===13){
+ add('DISCLOSE','font-size:15cqw')
+ const pages=mult(2,j=>add('','width:100%;height:50%;background:repeating-linear-gradient(#181716 0 4.9cqw,#63594b 4.9cqw 5cqw);'+(j?'bottom:0':'top:0')))
+ render=p=>pages.forEach((e,j)=>e.style.transform='translateY('+((j?1:-1)*(.3+98*s(p)))+'%)')
+ }else if(i===14){
+ const imgs=mult(10,picture);add('HOME','text-shadow:0 2px 10px black')
+ render=p=>imgs.forEach((e,j)=>{let z=p*1.34-j/11+.23;shift(e,Math.cos(j*2.4)*z*77,Math.sin(j*2.4)*z*61,Math.max(0,z*1.75),j%2?6:-7,s(z,.04,.38)*(1-s(z,.84,1)))})
+ }else{
+ const d='M24 12H43 C85 12 85 68 43 68 H24 Z M36 23V57H43 C68 57 68 23 43 23 Z'
+ art.insertAdjacentHTML('beforeend','<svg width="100%" height="100%" viewBox="0 0 100 80" style="position:absolute"><path d="'+d+'"/><g stroke-width=".45" stroke="#a92c1c" fill="none"><path d="'+d+'"/><path d="M43 12H85V68H43 M43 23H68V57H43" stroke-dasharray="1 1"/>'+[[43,12],[85,12],[85,68],[43,68],[43,23],[68,23],[68,57],[43,57]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="1" fill="#a92c1c"/>').join('')+'</g></svg>')
+ const solid=art.querySelector('path'),wires=art.querySelector('g')
+ render=p=>{solid.style.clipPath='inset(0 0 0 '+100*p+'%)';wires.style.clipPath='inset(0 '+100*(1-p)+'% 0 0)'}
+ }
+ const bar=add('','', 'em');bar.className='bar'
+ let progress=0
+ function apply(p){progress=clamp(p);render(progress);bar.style.transform='scaleX('+progress+')'}
+ art.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons){let r=art.getBoundingClientRect();apply((e.clientX-r.left)/r.width)}}
+ art.onpointerdown=e=>art.onpointermove(e)
+ art.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();apply(progress+(e.key==='ArrowRight'?.1:-.1))}}
+ apply(.5)
+ return {section,apply}
+})
+let frame=0
+function update(){
+ frame=0
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+ const bounds=studies.map(a=>a.section.getBoundingClientRect())
+ bounds.forEach((r,i)=>{if(r.bottom>=0&&r.top<innerHeight)studies[i].apply((innerHeight*.16-r.top)/(Math.max(0,r.height-innerHeight)+innerHeight*.32))})
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update()
+</script></html>
