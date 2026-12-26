@@ -182,3 +182,27 @@ footer a{text-decoration:underline;text-underline-offset:.38em}
 @media(max-width:365px){figcaption:after{display:none}figcaption,aside{font-size:9px}}
 .n3 .echo{mask-image:linear-gradient(black,transparent 22%,transparent 42%,black 56%)}
 .n6 .rank small{font-weight:bold}
+
+/* Rolling predicate, fixed subject. */
+:lang(zh) .n0 .headlines b{overflow:hidden;display:block}
+.roster .fraction{grid-column:1/-1;text-align:center;font:clamp(13px,1.45vw,22px)/1.5 var(--label);font-variant-numeric:tabular-nums;white-space:pre}
+.n2.counting .headlines>div:first-child::after{content:attr(data-now)}
+.n2.counting .copy::before{content:attr(data-note);position:absolute;top:50%;transform:translateY(-50%);font:600 clamp(12px,1vw,16px) var(--label);color:var(--hot);margin-top:max(-12vw,-19svh)}
+@media(max-aspect-ratio:1/1){
+ .roster span{height:5.8svh}
+ .n2.counting .copy::before{margin-top:-11svh}
+ .roster .fraction{font-size:min(3.75vw,2svh)}
+ .roster output{font-size:min(3.6vw,2svh)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .roster{gap:1svh}
+ .roster span{height:9svh}
+ .n2.counting .copy::before{margin-top:-21svh}
+}
+.roster output{order:-1}
+.roster .fraction{order:-2}
+.n2.counting .headlines>div:first-child::after{font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1) and (max-height:680px){
+ .roster{top:31%;gap:.85svh}
+ .roster span{height:5.4svh}
+}

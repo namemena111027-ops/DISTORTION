@@ -30,11 +30,26 @@ aside{color:#d8c9b4;font:14px/1.7 monospace}
 }
 @media(max-height:630px){article{padding:3vw}h2{font-size:20px}p,aside,small{font-size:14px;line-height:1.45}}
 @media(prefers-reduced-motion:reduce),(max-height:410px),(max-width:340px){section,article{height:auto}article{position:static;padding-block:10svh}}
+
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));margin-top:3em;gap:0 2em}
+nav a{padding:13px 0;border-top:1px solid #f6efdf55;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:#ff9489}
+nav span{margin-right:1.4em;color:#ff9489;font:13px monospace}
+.art{touch-action:pan-y pinch-zoom;-webkit-user-select:none}
+aside{white-space:normal}
+.legend{font:13px/1.6 monospace;color:#ff9489;display:block;margin-top:1.4em}
+@media(max-aspect-ratio:1/1){nav{grid-template-columns:1fr 1fr;gap:0 1em;font-size:14px}nav span{margin-right:.6em}
+ .art{height:min(39svh,77vw);flex:none}
+ article{gap:2svh}
+}
+@media(max-width:350px),(max-height:740px) and (max-aspect-ratio:1/1),(max-height:500px) and (orientation:landscape){
+ section,article{height:auto}article{position:static;padding-block:11svh}.legend{margin-top:.6em}
+}
 </style>
 <a class="back" href="./">↖ DISTORTION IV</a>
 <header><small>TYPE IN MOTION　/　16 STUDIES</small><h1>動態字研究</h1>
 <p>同一句話，先看見哪幾個字，會改變我們以為自己讀到了什麼。往下捲動試看，往上倒放。也可以在版面上橫移手指、滑鼠，或聚焦後按左右鍵。</p>
-<p>取材自 <a href="https://save.design/elements/text-animation">Save.Design</a> 分類頁可見的十六則預覽與摘要。每則用本作的字和圖重新編排，保留可辨認的動作關係。下方說明是設計分析與實驗取捨。未取得完整會員影片或原站程式碼，沒有量測原作時長與曲線。</p></header>
+<p>取材自 <a href="https://save.design/elements/text-animation">Save.Design</a> 分類頁可見的十六則預覽與摘要。每則用本作的字和圖重新編排，保留可辨認的動作關係。下方說明是設計分析與實驗取捨。未取得完整會員影片或原站程式碼，秒數採自預覽標示。本頁進度由你控制，曲線和分段由本作另行設計。</p><nav aria-label="實驗索引"></nav></header>
 <main></main><footer><a href="./">回到《我很樂意。》</a>　　 <a href="#">回到頁首 ↑</a></footer>
 <script>
 const urls=["https://save.design/element/237caad0-aa2f-49c9-a3fe-b96d7966e3f6","https://save.design/element/bc14cba8-a94a-44c8-a522-6fbe8b20ff3f","https://save.design/element/4de8830b-76bf-4979-8b04-0e94db62cb31","https://save.design/element/5d27009c-e33d-4102-8bc5-3ce8f93b8c81","https://save.design/element/672851f9-7802-4934-9136-79095675ecb1","https://save.design/element/68839758-f72d-4077-8969-8c6f3b1778fd","https://save.design/element/43caa071-37e6-40de-92b2-e6c675ad4112","https://save.design/element/0b0d0976-c8c6-474c-a3c9-28844438b30d","https://save.design/element/7257df50-f7bd-401a-9e21-2284b900497e","https://save.design/element/8a195fc9-56ff-45ed-8672-8eaca534b9ff","https://save.design/element/8b3b5d0f-f01a-4886-ba05-93b0c722613a","https://save.design/element/5b70455a-1d1f-4d1d-b252-7c5b01c86c9b","https://save.design/element/73e2000d-573c-4dd1-a52d-95468299f65e","https://save.design/element/91b39d43-bc96-447c-b10a-4dd91d03e53b","https://save.design/element/acb57182-95e7-48a1-96c1-1def8dfde362","https://save.design/element/bc24e796-b091-4c00-8c09-55fb4c913c88"]
@@ -55,10 +70,35 @@ const cases=[
 ['theneue.academy','紙縫','固定的標題從細線後露出，上下紙面向兩側退。中線最早曝光，先看見的筆畫有時會誤導。','細線 → 分紙 → 完整標題。'],
 ['casamomo.at','詞留在原處','近景移動快、遠景移動慢，中央標題維持位置。讓不同圖像經過同一句斷言，檢查它是否還成立。','前後層穿越 → 留下固定結語。'],
 ['datdo.info','字的剖面','掃過實心字時，字骨和控制柄逐步顯露。此處以自訂曲線字 D 的實際控制點示範排版如何被製造。','實心 → 輪廓 → 貝茲控制柄。']]
+const clips=[13,5,19,7,6,6,4,9,7,9,8,5,7,7,9,6]
+const tests=[
+ '倒捲到小圓點。它在哪一刻從句點變成圖像的起點？',
+ '盯住同一個 A。當圓環排成直列，你還找得到它嗎？',
+ '停在最窄處。換成標準框，還看得出原來的寬度嗎？',
+ '把手移過 U 再退回來。觀察變形是否跟著手走。',
+ '追蹤最後一個 N。它比第一個字晚多久到達基線？',
+ '只看落下的字母。你在哪一刻認出刊名？',
+ '停在圖堆剛散開時。哪一張圖改變了你對問句的理解？',
+ '倒捲一次。哪些記號是原文，哪些來自閱讀的動作？',
+ '來回換詞，看看「我」和句號有沒有跟著讓位。',
+ '暫停在字列最密處。能找到幾個不同的出處？',
+ '讓視窗停在同一個字上，試著分辨照片與文字的邊界。',
+ '停在圓片長大以前。你先辨認出一個詞，還是一張臉？',
+ '從左掃到右。被照亮的部分，還剩下多少筆畫？',
+ '只展開一條細縫。你會怎樣補完這行字？',
+ '盯住 HOME 中間的空隙。哪些圖像看起來離你最近？',
+ '把剖線移到 D 的弧頂，分辨輪廓上的點與輪廓外的控制點。'
+]
 const clamp=x=>Math.max(0,Math.min(1,x)),s=(x,a=0,b=1)=>{const z=clamp((x-a)/(b-a));return z*z*(3-2*z)}
 const studies=cases.map(([site,name,desc,note],i)=>{
  const section=document.createElement('section')
- section.innerHTML='<article><div class="art" tabindex="0" role="group" aria-label="'+name+'，左右鍵改變進度"></div><div><small>'+String(i+1).padStart(2,'0')+'　／　<a href="'+urls[i]+'">'+site+' ↗</a></small><h2>'+name+'</h2><p>'+desc+'</p><aside>'+note+'</aside></div></article>'
+ const serial=String(i+1).padStart(2,'0')
+ section.id='type-'+serial
+ const link=document.createElement('a')
+ link.href='#'+section.id
+ link.innerHTML='<span>'+serial+'</span>'+name
+ document.querySelector('nav').append(link)
+ section.innerHTML='<article><div class="art" tabindex="0" role="group" aria-label="'+name+'，左右鍵改變進度"></div><div><small>'+String(i+1).padStart(2,'0')+'　／　<a href="'+urls[i]+'">'+site+' ↗</a>　0:'+String(clips[i]).padStart(2,'0')+'</small><h2>'+name+'</h2><p>'+desc+'</p><aside>'+note+'</aside><span class="legend">'+tests[i]+'</span></div></article>'
  document.querySelector('main').append(section)
  const art=section.querySelector('.art')
  const add=(text='',css='',tag='b')=>{const e=document.createElement(tag);e.textContent=text;e.style.cssText=css;art.append(e);return e}
@@ -125,21 +165,51 @@ const studies=cases.map(([site,name,desc,note],i)=>{
  render=p=>{solid.style.clipPath='inset(0 0 0 '+100*p+'%)';wires.style.clipPath='inset(0 '+100*(1-p)+'% 0 0)'}
  }
  const bar=add('','', 'em');bar.className='bar'
- let progress=0
+ let progress=0, pivot=null, lastScroll=null, startTouch=null
  function apply(p){progress=clamp(p);render(progress);bar.style.transform='scaleX('+progress+')'}
- art.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons){let r=art.getBoundingClientRect();apply((e.clientX-r.left)/r.width)}}
- art.onpointerdown=e=>art.onpointermove(e)
- art.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();apply(progress+(e.key==='ArrowRight'?.1:-.1))}}
+ // Keep the current pose when the reader switches from hand to scroll.
+ function hand(p){apply(p);pivot=lastScroll===null?null:[lastScroll,progress]}
+ function scrub(pos){
+   lastScroll=clamp(pos)
+   if(!pivot){apply(lastScroll);return}
+   const [at,val]=pivot
+   const q=lastScroll<at ? val*lastScroll/(at||1)
+       : val+(1-val)*(lastScroll-at)/(1-at||1)
+   apply(q)
+   if(pos<0||pos>1)pivot=null
+ }
+ function follow(e){const r=art.getBoundingClientRect();hand((e.clientX-r.left)/r.width)}
+ art.onpointerdown=e=>{
+   if(e.pointerType==='mouse')follow(e)
+   else startTouch=[e.clientX,e.clientY]
+ }
+ art.onpointermove=e=>{
+   if(e.pointerType==='mouse')return follow(e)
+   if(!startTouch)return
+   const x=Math.abs(e.clientX-startTouch[0]),y=Math.abs(e.clientY-startTouch[1])
+   if(x>5&&x>y)follow(e)
+ }
+ art.onpointerup=art.onpointercancel=()=>{startTouch=null}
+ art.onkeydown=e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault()
+     hand(progress+(e.key==='ArrowRight'?.1:-.1))
+   }
+ }
  apply(.5)
- return {section,apply}
+ return {section,apply,scrub}
 })
 let frame=0
 function update(){
  frame=0
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
  const bounds=studies.map(a=>a.section.getBoundingClientRect())
- bounds.forEach((r,i)=>{if(r.bottom>=0&&r.top<innerHeight)studies[i].apply((innerHeight*.16-r.top)/(Math.max(0,r.height-innerHeight)+innerHeight*.32))})
+ bounds.forEach((r,i)=>{if(r.bottom>=0&&r.top<innerHeight){
+   const span=r.height-innerHeight
+   studies[i].scrub(span>0 ? (innerHeight*.16-r.top)/(span+innerHeight*.32) : (.8*innerHeight-r.top)/(.6*innerHeight+r.height*.22))
+ }})
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update)}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update()
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
 </script></html>

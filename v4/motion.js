@@ -1,4 +1,5 @@
 const $=q=>document.querySelector(q), main=$('main'),menu=$('#menu'),box=$('dialog'),lang=$('#lang')
+let held=null,pending=0
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let en=new URLSearchParams(location.search).get('lang')==='en',still=reduce.matches,frames=[],raf=0
 const tr=s=>s.split('|')[+en]||s.split('|')[0], pad=i=>String(i).padStart(2,'0')
@@ -6,7 +7,7 @@ const cap=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x),step=(p,a,b)=>ease(ca
 const image=(s,i)=>'<img alt="'+tr(s[4])+'" '+(i>1?'loading="lazy"':'fetchpriority="high"')+' src="../v2/plates/'+s[3]+'.webp">'
 const seats=Array.from({length:40},(_,j)=>({id:j+1,choice:[2,5,10,15,20,24,26,31,34,39].includes(j+1)?2:[1,4,9,12,14,17,23,25,32,36].includes(j+1)?1:0})).sort((a,b)=>a.choice-b.choice)
 function extra(i){
- if(i===2)return '<div class="roster">'+seats.map(({id,choice:c})=>'<span class="'+['yes','no','blank'][c]+'"><small>'+pad(id)+'</small><strong>'+['+','−','?'][c]+'</strong></span>').join('')+'<output>'+tr('＋ 願意　 − 不願意　 ? 空白|+ Yes　 − No　 ? Blank')+'</output></div>'
+ if(i===2)return '<div class="roster"><div class="fraction"></div>'+seats.map(({id,choice:c})=>'<span class="'+['yes','no','blank'][c]+'"><small>'+pad(id)+'</small><strong>'+['+','−','?'][c]+'</strong></span>').join('')+'<output>'+tr('＋ 願意　 − 不願意　 ? 空白|+ Yes　 − No　 ? Blank')+'</output></div>'
  if(i===3)return '<div class="echo">'+Array.from({length:12},(_,j)=>'<i style="left:'+((j*29)%85-5)+'%;top:'+((j%2===0?6:46)+(j%6)*1.7)+'%">'+tr('大家都會來。|Everyone’s going.')+'</i>').join('')+'</div>'
  if(i===6)return '<div class="rank">'+[['11','07:50',1],['23','07:58',2],['07','08:15',4]].map(([n,t,k])=>'<div><span>№ '+n+'</span><small>'+t+'</small><small>'+k+tr(' 箱／趟| per trip')+'</small></div>').join('')+'</div>'
  return ''
@@ -37,13 +38,42 @@ function show(f,p){
  const t=step(p,.18,.82),u=step(p,1.18,1.82)
  // Text stays still at each stop. Every pose is an absolute function of scroll.
  groups.forEach((set,g)=>set.forEach((node,k)=>{
- const delta=p-k,dist=Math.abs(delta),out=delta>0
- const m=(out&&k===last)||(!out&&k===0)?0:step(dist,.22+g*.04,.70+g*.04)
- node.style.opacity=1-m
- node.style.transform='translateY('+(out?-1:1)*m*(g===1?38:24)+'%)'
- if(g===1&&m<1)node.querySelectorAll('i').forEach((letter,j,all)=>{
- let z=step(m,j/all.length*.36,.64+j/all.length*.36)
- letter.style.transform=i===1||i===2?'perspective(400px) rotateX('+(out?-1:1)*z*88+'deg)':'translateY('+(out?-1:1)*z*45+'%) scaleY('+(1-z*.42)+')'
+ const between=Math.min(last,Math.max(p,0)),from=Math.min(last-1,Math.floor(between))
+ const local=between-from, out=k===from
+ const isHeader=g===1, rolling=isHeader&&i===0&&!en
+ const heldWord=isHeader&&i===3&&from===0
+ // Copy changes at a cut. Keep whole lines legible even when scrolling stops.
+ if(!isHeader){
+   const cut=g===0?.44:.57
+   const shown=k===from+(local>=cut?1:0)
+   node.style.opacity=shown?1:0
+   node.style.transform='translateY('+(out?-1:1)*12*(1-step(Math.abs(local-cut),0,.19))+'%)'
+   return
+ }
+ if(heldWord){
+   node.style.opacity=out?1:0
+   node.style.transform='none'
+   if(out)node.querySelectorAll('i').forEach(n=>{n.style.transform='none';n.style.opacity=1})
+   return
+ }
+ if(rolling){
+   // The speaker stays put while the editor replaces the predicate.
+   node.style.opacity=1
+   node.querySelectorAll('i').forEach((n,j)=>{
+     if(j===0||j===4){n.style.opacity=out?1:0;return}
+     const a=step(local,.19+.08*(j-1),.65+.08*(j-1)),z=out?-a:1-a
+     n.style.opacity=1-step(Math.abs(z),.68,1)
+     n.style.transform='translateY('+(z*110)+'%)'
+   })
+   return
+ }
+ if(k!==from&&k!==from+1){node.style.opacity=0;return}
+ const phase=step(local,.23,.77),d=out?phase:1-phase
+ node.style.opacity=1-step(d,.45,.55)
+ node.style.transform='translateY('+(out?-1:1)*d*32+'%)'
+ node.querySelectorAll('i').forEach((letter,j,all)=>{
+   const z=step(d,0,.64+.34*j/all.length)
+   letter.style.transform=i===1||i===2?'perspective(480px) rotateX('+(out?-1:1)*z*86+'deg)':'translateY('+(out?-1:1)*z*33+'%) scaleY('+(1-z*.38)+')'
  })
  }))
  const photo=art.style,mask=art.parentElement.style
@@ -56,8 +86,31 @@ function show(f,p){
  photo.transform='scale('+(1.04+u*.7)+') translateX('+u*6+'%)'
  mask.clipPath='inset(0 0 0 '+(1-t)*22+'%)'
  }else if(i===2){
+ let count=seats.length
  parts.forEach((n,j)=>{let d=step(p,.13+j*.036,.66+j*.036)-step(p,1.18+(9-j)*.03,1.68+(9-j)*.03)
- n.style.transform='translateY('+(d*330)+'%) rotate('+(d*(j%2?28:-24))+'deg)';n.style.opacity=1-d})
+ d=Math.round(d*10000)/10000
+ if(d>=.5)count--
+ n.style.transform='translateY('+(d*97)+'%) rotate('+(d*(j%2?28:-24))+'deg)';n.style.opacity=1-d})
+ const fraction=el.querySelector('.fraction')
+ const ratio=2000/count
+ const current=tr('願意|Yes')+' 20  /  '+tr('計入|Counted')+' '+count+'   ·   '+tr('空白|Blank')+' '+(count-30)
+ if(fraction.textContent!==current)fraction.textContent=current
+ // The intermediate totals reflect only the blank papers still in the frame.
+ const moving=count!==40&&count!==30
+ if(moving){
+   groups[1].forEach((n,k)=>{n.style.opacity=k===0?1:0})
+   const n=groups[1][0]
+   n.style.transform='none'
+   groups[2].forEach(n=>n.style.opacity=0)
+   groups[0].forEach(n=>n.style.opacity=0)
+ }
+ el.classList.toggle('counting',moving)
+ groups[1][0].firstChild.style.display=moving?'none':''
+ if(moving){
+   const value=Number(ratio.toFixed(1))+'%'
+   groups[1][0].dataset.now=value
+   el.querySelector('.copy').dataset.note=tr('空白票的去留|Which blanks count?')
+ }
  }else if(i===3){
  parts.forEach((n,j)=>{let d=step(p,.15+j*.06,.5+j*.06)-step(p,1.14+(11-j)*.04,1.46+(11-j)*.04)
  n.style.transform='translateY('+(1-d)*65+'%) scale('+(1.1-d*.1)+')';n.style.opacity=d})
@@ -103,7 +156,7 @@ function paint(){
 function schedule(){if(!raf)raf=requestAnimationFrame(paint)}
 function change(fn){
  const old=frames.findLast(f=>f.place.getBoundingClientRect().top<5)||frames[0],r=old.place.getBoundingClientRect(),wasStill=still,atEnd=$('footer').getBoundingClientRect().top<innerHeight*.5
- fn();render();const target=frames[old.i].place
+ release();fn();render();const target=frames[old.i].place
  scrollTo(0,atEnd?$('footer').offsetTop:target.offsetTop+(wasStill===still?cap(-r.top/r.height)*target.offsetHeight:0));paint()
 }
 menu.onclick=e=>{e.preventDefault();box.showModal()}
@@ -135,10 +188,15 @@ main.addEventListener('error',e=>{
 render()
 if(location.hash&&document.getElementById(location.hash.slice(1)))document.getElementById(location.hash.slice(1)).scrollIntoView()
 
-let held=null
-function release(){held?.classList.remove('turn');held=null}
+
+function release(){clearTimeout(pending);held?.classList.remove('turn');held=null}
 function turn(el){release();if(el&&!still&&!box.open){held=el;el.classList.add('turn')}}
-main.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)turn(e.target.closest('.scene'))})
+main.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return
+ const sheet=e.target.closest('.scene')
+ release()
+ if(!sheet)return
+ if(e.pointerType==='touch')pending=setTimeout(()=>turn(sheet),185)
+ else turn(sheet)})
 for(const ev of ['pointerup','pointercancel','blur','scroll','pagehide'])addEventListener(ev,release,{passive:true})
 addEventListener('keydown',e=>{if(!e.repeat&&e.key.toLowerCase()==='v'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('aside').hidden)turn($('.scene:not([hidden])'))})
 addEventListener('keyup',e=>{if(e.key.toLowerCase()==='v')release()})
