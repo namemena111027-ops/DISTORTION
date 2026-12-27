@@ -7,37 +7,6 @@ const at=(x,y,a=0,z=1)=>'translate('+x+'%,'+y+'%) rotate('+a+'deg) scale('+z+')'
 const fade=(el,x)=>el.style.opacity=x
 
 let acts=[],sheets=[],ticker=0,amends=['',''],changed=[false,false],distance=0
-const rate=.8
-let reading, lastSheet, lastDirection
-const readOnce=new Set()
-function revealText(keep){
- reading?.disconnect()
- if(quiet||!('IntersectionObserver' in window)||!Element.prototype.animate)return
- const nodes=all('.mast small,.lead,h2 small,h2 span,.text p,aside small,aside p,blockquote,.alone,.correction>small,.correction p:not(#trace),footer>small,footer>p')
- const order=new Map(nodes.map((node,i)=>[node,i]))
- reading=new IntersectionObserver(entries=>{
-  const delays=new Map()
-  for(const entry of entries){
-   const el=entry.target
-   if(!entry.isIntersecting||!el.isConnected)continue
-   reading.unobserve(el)
-   readOnce.add(order.get(el))
-   const top=entry.boundingClientRect.top
-   // Restored positions and rapid jumps must already be legible.
-   if(performance.now()<fastUntil || top<innerHeight*.46 && !(el.closest('#cover')&&!keep&&!scrollY))continue
-   const i=delays.get(el.parentElement)||0
-   delays.set(el.parentElement,i+1)
-   const label=el.matches('small')
-   el.animate([{opacity:label ? .5 : .32,transform:'translateY('+(label?10:20)+'px)'},{opacity:1,transform:'none'}],
-    {duration:900/rate,delay:Math.min(i,2)*90/rate,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'})
-  }
- },{threshold:.12})
- nodes.forEach((node,i)=>{
-  if(readOnce.has(i))return
-  if(keep&&node.getBoundingClientRect().top<innerHeight&&node.getBoundingClientRect().bottom>0)readOnce.add(i)
-  else reading.observe(node)
- })
-}
 function rings(){
  const words=['本人已詳細閱讀並同意以上所有條款　※　|I HAVE READ AND AGREED TO THE TERMS　※　','為你好・為你好・為你好・|FOR YOUR OWN GOOD ・ ','我自願　我同意　我瞭解　|I AGREE　I UNDERSTAND　','一切後果由本人自行承擔　／　|AT MY OWN RISK　/　','正常　合群　積極　樂觀　|NORMAL ・ SOCIAL ・ POSITIVE ・ ','請勿自行發揮　※　|STICK TO THE SCRIPT　※　','自願自願自願|VOLUNTARY ・ ']
  const radii=[457,417,370,321,292,240,214,179,154,126,102,79,58],sizes=[54,25,34,42,20,47,19,28,19,23,17,14,12]
@@ -53,30 +22,9 @@ function install(){
 
  sheets=all('section,footer')
  const title=all('h1 b'),wheel=all('#m2 svg:not(:last-child)'), stamp=$('#m2'), intro=$('#cover')
- // Expand the *distance* by 1/rate. Preserve each scene's original 0..1 interval.
- document.body.style.setProperty('--travel',quiet?1:1/rate)
- const tracks=new Map()
- if(!quiet)for(const node of all('#cover,.pend,.prohibit')){
-  const track=document.createElement('div')
-  track.className='runway'+(node===intro?' opening':'')
-  node.before(track);track.append(node);tracks.set(node,track)
- }
- function sizes(){
-  const dims=Array.from(tracks,([el,track])=>[track,el.offsetHeight])
-  for(const [track,height] of dims)track.style.setProperty('--frame',height+'px')
-  for(const a of acts){
-   const node=a.node===stamp?intro:a.node,frame=tracks.get(node)||node
-   a.top=frame.getBoundingClientRect().top+scrollY
-   a.height=frame.offsetHeight
-   a.cover=node===intro
-   a.measure?.()
-   a.dirty=true
-  }
-  sheets.forEach(e=>e.y=(tracks.get(e)||e).getBoundingClientRect().top+scrollY)
-  queue()
- }
+ const sizes=()=>{acts.forEach(a=>{a.top=a.node.getBoundingClientRect().top+scrollY;a.height=a.node.offsetHeight;a.measure?.()});sheets.forEach(e=>e.y=e.getBoundingClientRect().top+scrollY)}
  const add=(node,draw,measure)=>{
-  const act={node,draw,measure,x:.5,aim:.5,hot:false,v:0,weight:0}
+  const act={node,draw,measure,x:.5,aim:.5,hot:false,v:0}
   acts.push(act)
   if(!node.matches('[tabindex],.whorl')||quiet)return
   const reset=()=>{act.hot=false;act.aim=.5;queue()}
@@ -92,7 +40,7 @@ function install(){
   })
  }
  add(stamp,(p,x,hot)=>{
-   let f=p
+   let f=clamp(scrollY/intro.offsetHeight)
    wheel.forEach((el,i)=>{
     let a=(i%2?1:-1)*(i*49+f*(92+i*19)+(x-.5)*(24+i*9))
     put(el,'rotate('+a+'deg)')
@@ -100,11 +48,11 @@ function install(){
    put(stamp,'rotate(-13deg) scale('+(1+.25*f)+')')
    title.forEach((b,i)=>{let k=ease(f,i*.027,i*.027+.59);put(b,'translateY('+k*38+'%) scaleY('+(1-k*.45)+')')})
  })
- if(!quiet&&!location.hash&&!scrollY&&!window.didOpen) title.forEach((el,i)=>el.animate([{transform:'translateY(-75%) scaleY(1.68)',opacity:0},{transform:'translateY(0) scaleY(1)',opacity:1}],{duration:760/rate,delay:38*i/rate,composite:'add',easing:'cubic-bezier(.17,.84,.24,1)',fill:'backwards'}))
+ if(!quiet&&!location.hash&&!scrollY&&!window.didOpen) title.forEach((el,i)=>el.animate([{transform:'translateY(-75%) scaleY(1.68)',opacity:0},{transform:'translateY(0) scaleY(1)',opacity:1}],{duration:760,delay:38*i,easing:'cubic-bezier(.17,.84,.24,1)',fill:'backwards'}))
  window.didOpen=true
  const voices=all('.chorus span')
  add($('.chorus'),p=>voices.forEach((v,i)=>{
-   let a=ease(p,.5-.35/rate,.5+.35/rate),odd=i%2
+   let a=ease(p,.15,.85),odd=i%2
    put(v,'translateX('+((odd?1:-1)*(a-.5)*(22+i*2))+'%) rotate('+mix((odd?1:-1)*(i*1.5+4),0,a)+'deg)')
  }))
  const scene=(id,fn,measure)=>{const node=$('#m'+id),el=node.querySelector('.type'),bs=all('b',el)
@@ -141,20 +89,20 @@ function install(){
   fade(v,ease(z,0,.1)*(1-ease(z,.87,1)))
  }))
  scene(4,(b,p,x,hot)=>b.forEach((v,i)=>{
-  let q=mix(p,x,hot),y=i/31,f=Math.exp(-((y-q)**2)*25)
+  let q=hot?x:p,y=i/31,f=Math.exp(-((y-q)**2)*25)
   put(v,'translateX('+((q-.5)*f*57)+'%) skewX('+((q-.5)*f*25)+'deg)')
   v.style.color=i>16&&i<23?'var(--red)':'inherit'
  }))
  scene(11,(b,p,x,hot,el)=>{
   let u=ease(p,.2,.7),w=35+u*65
-  let left=(100-w)*(mix(.5,x,hot))
+  let left=(100-w)*(hot?x:.5)
   el.firstChild.style.clipPath='inset('+(57*(1-u))+'% '+(100-left-w)+'% '+(20*(1-u))+'% '+left+'%)'
   put(b[0],at(0,-166*u,0,1-.59*u));fade(b[0],1-ease(u,.18,.66))
  })
  let dust=[],base=0
  scene(8,(b,p,x,hot,el)=>dust.forEach((v,i)=>{
-   let a=(i*17%53)/53,u=ease(p+(hot*.24*(1-Math.abs(a-x)*3)),.07+a*.4+.15*Math.sin(i*7),.32+a*.42+.08*Math.cos(i*93))
-   put(v,'translate('+((a-.5)*base+(hot*(x-.5)*80*(1-u)))+'px,'+(-base*(en?.073:.1)-(1-u)*innerHeight*.34-(i%3)*3)+'px) rotate('+((1-u)*i*13+i%9-4)+'deg)')
+   let a=(i*17%53)/53,u=ease(p+(hot?.24*(1-Math.abs(a-x)*3):0),.07+a*.4+.15*Math.sin(i*7),.32+a*.42+.08*Math.cos(i*93))
+   put(v,'translate('+((a-.5)*base+(hot?(x-.5)*80*(1-u):0))+'px,'+(-base*(en?.073:.1)-(1-u)*innerHeight*.34-(i%3)*3)+'px) rotate('+((1-u)*i*13+i%9-4)+'deg)')
  }),()=>{dust=all('.dust i');base=$('.dust b').offsetWidth})
  scene(7,(b,p)=>b.forEach((v,i)=>{
   let f=ease(p,.33+i*.06,.58+i*.06)
@@ -181,11 +129,10 @@ function install(){
  let cel=[],width
  $('.erode .type>div').innerHTML=seq(240,i=>'<i></i>')
  scene(13,(b,p,x,h,el)=>{
-  let u=mix(clamp(1.5*p-.13),x,h)
+  let u=h?x:clamp(1.5*p-.13)
   b[0].style.maskImage='linear-gradient(90deg,#000 '+(100*u-16)+'%,transparent '+100*u+'%,#000 '+(100*u+16)+'%)'
   cel.forEach((v,i)=>{
    let y=Math.abs((i%24+.5)/24-u),f=Math.max(0,1-y*6)
-   if(!f&&v.style.opacity==='0')return
    fade(v,f*(.5+.5*Math.sin(i*281)));put(v,'scale('+(f*1.25)+')')
   })
  },()=>{cel=all('.erode i');let box=$('.erode b');Object.assign($('.erode .type>div').style,{width:box.offsetWidth+'px',height:box.offsetHeight*.74+'px'})})
@@ -193,12 +140,12 @@ function install(){
  add($('.prohibit'),p=>refuse.forEach((b,i)=>{let q=ease(p,i*.02,.53+i*.016);put(b,at(0,(1-q)*Math.sin(i*87)*130,(1-q)*Math.cos(i*79)*42))}))
  add($('.pend'),p=>put($('.pend b'),'rotate('+Math.sin(p*9-1.5)*Math.min(innerWidth/innerHeight*32,41)+'deg)'))
  scene(16,(b,p,x,h,el)=>{
-   let cut=100*(mix(1-ease(p,.32,.63),x,h))
+   let cut=100*(h?x:1-ease(p,.32,.63))
    el.lastChild.style.clipPath='inset(0 0 0 '+cut+'%)'
    el.firstChild.style.clipPath='inset(0 '+(100-cut)+'% 0 0)'
  })
  const receipt=$('.receipt'),ins=receipt.querySelector('ins')
- add(receipt,p=>{receipt.style.setProperty('--strike',ease(p,.16/rate,.48/rate));let f=ease(p,.4/rate,.65/rate);put(ins,at(-45*(1-f),-40*(1-f),-8*(1-f)));fade(ins,f)})
+ add(receipt,p=>{receipt.style.setProperty('--strike',ease(p,.16,.48));let f=ease(p,.4,.65);put(ins,at(-45*(1-f),-40*(1-f),-8*(1-f)));fade(ins,f)})
  sizes();queue()
  return sizes
 }
@@ -206,58 +153,26 @@ let resize,prev=0
 function queue(){if(!ticker)ticker=requestAnimationFrame(paint)}
 function paint(now){
  ticker=0
- const dt=Math.min(.04,Math.max(0,(now-prev)/1000))*rate
- prev=now
- const y=Math.max(0,scrollY),h=innerHeight
+ let dt=clamp((now-prev)/30)*.03;prev=now
+ let y=scrollY,h=innerHeight
  const cur=sheets.filter(a=>a.y<=y+36).pop()||sheets[0]
- $('.track').style.setProperty('--x',clamp(y/Math.max(1,document.documentElement.scrollHeight-h)))
- if(cur!==lastSheet){
-  lastSheet=cur
-  $('header').style.setProperty('--bg',cur.classList.contains('ink')?'var(--ink)':cur.classList.contains('rust')?'#b82419':'var(--paper)')
-  $('header').style.setProperty('--fg',cur.matches('.ink,.rust')?'var(--paper)':'var(--ink)')
- }
+ document.documentElement.style.setProperty('--x',clamp(y/Math.max(1,document.documentElement.scrollHeight-h)))
+ $('header').style.setProperty('--bg',cur.classList.contains('ink')?'var(--ink)':cur.classList.contains('rust')?'#b82419':'var(--paper)')
+ $('header').style.setProperty('--fg',cur.matches('.ink,.rust')?'var(--paper)':'var(--ink)')
  if(!quiet)for(const a of acts){
-  const target=a.cover?clamp((y-a.top)/a.height):clamp((y+h-a.top)/(h+a.height))
-  if(y+h<a.top||y>a.top+a.height){
-   if(a.pos!==undefined){
-    a.draw(target,.5,0)
-    a.pos=undefined;a.hot=false;a.x=a.aim=.5;a.v=a.weight=0
-   }
-   continue
-  }
-  // One target per scene. A reversal replaces it without queuing tweens.
-  if(a.pos===undefined){a.pos=target;a.dirty=true}
-  const delta=target-a.pos,w=Number(a.hot)
-  if(!a.dirty&&!delta&&!a.v&&a.x===a.aim&&a.weight===w)continue
-  a.dirty=false
-  const step=Math.min(dt*1.25,Math.abs(delta)*(1-Math.exp(-dt*25)))
-  a.pos=Math.abs(delta)<.0001?target:a.pos+Math.sign(delta)*step
-  a.weight+=(w-a.weight)*(1-Math.exp(-dt*16))
-  if(Math.abs(w-a.weight)<.001)a.weight=w
+  if(y+h<a.top-24||y>a.top+a.height+24)continue
+  let p=clamp((y+h-a.top)/(h+a.height))
   if(Math.abs(a.aim-a.x)>.0004||Math.abs(a.v)>.002){
-   const n=Math.max(1,Math.ceil(dt*120)),d=dt/n
-   for(let i=0;i<n;i++){
-    a.v+=(a.aim-a.x)*260*d;a.v*=Math.exp(-20*d);a.x+=a.v*d
-   }
+    a.v+=(a.aim-a.x)*260*dt;a.v*=Math.exp(-20*dt);a.x+=a.v*dt;queue()
   }else{a.x=a.aim;a.v=0}
-  a.draw(a.pos,a.x,a.weight)
-  if(a.pos!==target||a.weight!==w||a.v||a.x!==a.aim)queue()
+  a.draw(p,a.x,a.hot||Math.abs(a.x-.5)>.01)
  }
- if((cur.id==='witness'||cur.id==='end')&&lastDirection!==Math.sign(distance)){
-  recordDirection()
- }
-}
-function recordDirection(){
-  lastDirection=Math.sign(distance)
+ if(cur.id==='witness'||cur.id==='end'){
   $('#trace').textContent=t('本頁記下的，是你最近一次移動頁面的方向。|This page recorded the direction of its last movement.')+' '+(distance===0?t('尚無紀錄|No record'):distance>0?t('向下。|Down.'):t('向上。|Up.'))+' '+t('至於你贊不贊成，紀錄裡沒有這一欄。|There is no column for consent.')
+ }
 }
-let sy=scrollY,scrollAt=0,fastUntil=0
-addEventListener('scroll',()=>{
- const now=performance.now(),dy=scrollY-sy
- if(dy)distance=dy
- if(Math.abs(dy)/Math.max(12,Math.min(60,now-scrollAt))>innerHeight*.003)fastUntil=now+100
- scrollAt=now;sy=scrollY;queue()
-},{passive:true})
+let sy=scrollY
+addEventListener('scroll',()=>{if(sy!==scrollY)distance=scrollY-sy;sy=scrollY;queue()},{passive:true})
 addEventListener('resize',()=>resize())
 const dialog=$('#catalog')
 function build(keep=false){
@@ -291,12 +206,11 @@ function build(keep=false){
  updateCover()
  line.addEventListener('input',()=>{amends[which]=line.innerText;changed[which]=true;updateCover();resize()})
  line.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();line.blur()}})
- recordDirection();acts=[];resize=install()
+ acts=[];resize=install()
  if(node){
  let next=all('section,footer,.chorus,.device,.text,aside,blockquote,.correction,.pend,.alone,.prohibit')[order]
  scrollTo(0,scrollY+next.getBoundingClientRect().top+inside*next.offsetHeight-innerHeight*.36)
  }
- revealText(keep)
 }
 $('#lang').onclick=()=>{en=!en;build(true)}
 $('#read').onclick=()=>{quiet=!quiet;build(true)}
