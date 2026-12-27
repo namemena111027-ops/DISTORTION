@@ -92,7 +92,7 @@ article p,article h2{scroll-margin-top:calc(var(--bar) + 20px)}
 h1{font-size:min(22.8vw,13svh);width:100%}
 h1 span{margin:0 0 2svh}
 h1 b:first-of-type{margin-bottom:.1em}
-h1 b:nth-of-type(2),h1 b:nth-of-type(3){display:inline}
+h1 b:nth-of-type(2),h1 b:nth-of-type(3){display:inline-block}
 .orbit{position:relative;width:min(91vw,50svh);font-size:min(87vw,49svh);align-self:center}
 .legend{display:none}
 }
@@ -162,3 +162,9 @@ h2 b,h2 span{display:block}
 }
 .verdict span{white-space:nowrap}
 @media(max-width:355px){.copy .verdict{font-size:9.2vw}}
+.note a{display:inline-block;padding-block:14px;font-weight:700;color:#a72716;text-decoration:underline;text-underline-offset:.4em}
+.stage.plate{--sheet:min(98vw,115svh,1250px);height:calc(var(--sheet)*.6 + 39svh);min-height:0;contain:none;overflow:visible;scroll-margin-top:var(--bar)}
+.plate canvas{display:block;position:sticky;top:calc(52svh - var(--sheet)*.3);width:var(--sheet);height:calc(var(--sheet)*.6);margin:auto}
+@media(orientation:portrait){.stage.plate{height:calc(var(--sheet)*.6 + 29svh)}}
+@media screen and (max-height:440px){.stage.plate{--sheet:min(98vw,105svh)}}
+#contents.show{animation-duration:.52s}

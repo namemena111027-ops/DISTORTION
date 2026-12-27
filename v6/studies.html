@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十六則動態排印研究 — DISTORTION VI</title>
+<style>
+*{box-sizing:border-box}
+:root{--clay:#ff543c;--ink:#11100f;--bone:#f5f0e2;--ming:"Songti TC","Noto Serif CJK TC","PMingLiU",serif;--mono:Menlo,monospace;font-family:"PingFang TC","Noto Sans CJK TC",sans-serif;color:var(--bone);background:var(--ink)}
+body{margin:auto;width:min(90%,1600px)}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:var(--clay)}
+header,.cap,.refs,.index{display:flex;justify-content:space-between;align-items:center;font:13px var(--mono);gap:14px}
+header{position:sticky;top:0;background:var(--ink);height:68px;border-bottom:1px solid #fff5;z-index:1}
+strong{font:900 25px/1 "Times New Roman",serif;letter-spacing:-.07em}
+sup{font:13px var(--mono);color:var(--clay);margin-left:.3em}
+h1,h2,p,figure{margin:0}
+h1{font:900 clamp(40px,7.1vw,115px)/1.14 var(--ming);letter-spacing:-.05em}
+h1 span{color:var(--clay)}
+section,article{display:grid;grid-template-columns:56fr 40fr;gap:5%;align-items:center}
+section{padding:6vw 0 3vw}
+p{font-size:clamp(16px,1.16vw,23px);line-height:1.8;max-width:39em;text-wrap:pretty}
+.index{margin-bottom:3vw;flex-wrap:wrap;gap:0}
+.index a{padding:12px .6em}
+article{scroll-margin-top:66px;padding:5vw 0;border-top:1px solid #fff5}
+h2{font:900 clamp(32px,3.4vw,66px)/1.32 var(--ming);letter-spacing:-.05em;margin-bottom:.55em}
+h2 span{font:italic 1em "Times New Roman",serif;color:var(--clay);margin-right:.4em}
+article p+p{margin-top:.8em}
+article p b{color:var(--clay);font-size:.86em;letter-spacing:.08em;margin-right:.8em}
+.refs{margin-top:24px;flex-wrap:wrap}
+.refs a{text-decoration:underline;text-underline-offset:.45em;padding-block:8px;overflow-wrap:anywhere}
+figure{min-width:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+.cap{padding-top:14px;letter-spacing:.08em;font-size:12px;color:#c9c7bf}
+.cap i{display:block;flex:1;height:2px;background:#ffffff30}
+.cap i:before{content:"";display:block;background:var(--clay);height:100%;transform-origin:left;transform:scaleX(var(--p,0))}
+footer{border-top:1px solid #fff5;padding:4vw 0 10vw;display:grid;gap:1em}
+footer a,section a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){article,section{grid-template-columns:auto;gap:1.6em;padding:2.6em 0}h1{font-size:10vw}.index{display:grid;grid-template-columns:repeat(8,1fr)}.index a{text-align:center}article{padding-top:1.6em}.refs{font-size:12px}header{height:60px}footer{padding-block:3em}.cap{font-size:11px}strong{font-size:21px}}
+</style>
+<script src="./type.js?v=61" defer></script></head>
+<body id="top">
+<header><a href="./"><strong>DISTORTION<sup>VI</sup></strong></a><a href="#top">索引 ↑</a><a href="./">返回原文 ↗</a></header>
+<section><h1><span>十六則</span><br>動態排印研究</h1><p>按一下重播，左右拖曳可停在任一格。鍵盤可用方向鍵逐步移動，按空白鍵播放或暫停。<br>以下依 <a href="https://save.design/elements/text-animation">Save.Design 公開預覽</a> 的畫面取樣及案例摘要整理。詳情頁要求登入，動態範例以《DISTORTION》原文重新編排，速度由本作設定。</p></section>
+<nav class="index" aria-label="實驗索引"><a href="#s01" aria-label="1 夢想的背面">01</a><a href="#s02" aria-label="2 把異議排好">02</a><a href="#s03" aria-label="3 答案的寬度">03</a><a href="#s04" aria-label="4 局部占有">04</a><a href="#s05" aria-label="5 人群退潮">05</a><a href="#s06" aria-label="6 指定情緒">06</a><a href="#s07" aria-label="7 換個名字">07</a><a href="#s08" aria-label="8 無人簽署">08</a><a href="#s09" aria-label="9 誰替神發聲">09</a><a href="#s10" aria-label="10 他人降臨">10</a><a href="#s11" aria-label="11 集體合照">11</a><a href="#s12" aria-label="12 正義遲到">12</a><a href="#s13" aria-label="13 積讚">13</a><a href="#s14" aria-label="14 文明辭典">14</a><a href="#s15" aria-label="15 轉發的深處">15</a><a href="#s16" aria-label="16 禮貌的窗口">16</a></nav><main>
+<article id="s01"><figure>
+<canvas data-i="1" data-chapter="13" width="5" height="3" tabindex="0" role="button" aria-label="夢想的背面，按一下重播，左右鍵逐步移動">夢想的背面</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>01</span>夢想的背面</h2>
+<p><b>預覽</b>標題佔住中心，物件從字後沿半徑向外散開。</p><p><b>解讀</b>如果視線先停在中心，外圍多出來的東西會被讀成這個詞的註腳。</p><p><b>實作</b>「夢想」壓住二十四組字。拖到後段，「過勞」「剝削」「崩潰」從背後轉出，中心始終不肯讓位。</p>
+<div class="refs"><a href="https://save.design/element/237caad0-aa2f-49c9-a3fe-b96d7966e3f6">superplay.co ↗</a><a href="./#study01">原文　13 →</a></div></div></article>
+<article id="s02"><figure>
+<canvas data-i="2" data-chapter="5" width="5" height="3" tabindex="0" role="button" aria-label="把異議排好，按一下重播，左右鍵逐步移動">把異議排好</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>02</span>把異議排好</h2>
+<p><b>預覽</b>字環沿不同方向轉動，後段轉入矩陣。</p><p><b>解讀</b>圓形沒有第一列，表格卻要求每個字都有座標。轉換排列就能改變閱讀規則。</p><p><b>實作</b>三圈字各自走向六排十列。注意紅底中唯一留下的「異」，它在整隊後接替了圓心的字。</p>
+<div class="refs"><a href="https://save.design/element/bc14cba8-a94a-44c8-a522-6fbe8b20ff3f">contentarchitecture.dev ↗</a><a href="./#study02">原文　05 →</a></div></div></article>
+<article id="s03"><figure>
+<canvas data-i="3" data-chapter="2" width="5" height="3" tabindex="0" role="button" aria-label="答案的寬度，按一下重播，左右鍵逐步移動">答案的寬度</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>03</span>答案的寬度</h2>
+<p><b>預覽</b>空心字在容器邊界變動時受擠壓，字形仍彼此相連。</p><p><b>解讀</b>邊界先給出限制，觀眾才會把變形讀成受力。</p><p><b>實作</b>框線向中心收窄，四個字各佔四分之一。字寬縮減時字高補償，保留不同相位的上下位移，模擬軟體受壓。</p>
+<div class="refs"><a href="https://save.design/element/4de8830b-76bf-4979-8b04-0e94db62cb31">softle.app ↗</a><a href="./#study03">原文　02 →</a></div></div></article>
+<article id="s04"><figure>
+<canvas data-i="4" data-chapter="8" width="5" height="3" tabindex="0" role="button" aria-label="局部占有，按一下重播，左右鍵逐步移動">局部占有</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>04</span>局部占有</h2>
+<p><b>預覽</b>液態標題在接觸點附近拉長，遠端輪廓保持穩定。</p><p><b>解讀</b>變形只發生在局部，眼睛就能比較碰觸前後的同一個字。</p><p><b>實作</b>橫拖「所有權」經過「愛情」，每五個排印單位取一條窄片。距離越遠，扭曲越弱，放手後沿原軌回去。</p>
+<div class="refs"><a href="https://save.design/element/5d27009c-e33d-4102-8bc5-3ce8f93b8c81">veryworkinprogress.com ↗</a><a href="./#study04">原文　08 →</a></div></div></article>
+<article id="s05"><figure>
+<canvas data-i="5" data-chapter="7" width="5" height="3" tabindex="0" role="button" aria-label="人群退潮，按一下重播，左右鍵逐步移動">人群退潮</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>05</span>人群退潮</h2>
+<p><b>預覽</b>分散的詞靠攏成句，點陣影像從頁腳漫入。</p><p><b>解讀</b>目光剛找到一句能讀的話，下緣就開始搶走閱讀空間。</p><p><b>實作</b>每個短語從不同角度歸位。第二拍用大小不同的印點代替影片，逼近「一個人安靜地活著」的下緣。</p>
+<div class="refs"><a href="https://save.design/element/d9009127-81c5-44cb-a98a-6a12eb64008b">loopsii.com ↗</a><a href="./#study05">原文　07 →</a></div></div></article>
+<article id="s06"><figure>
+<canvas data-i="6" data-chapter="15" width="5" height="3" tabindex="0" role="button" aria-label="指定情緒，按一下重播，左右鍵逐步移動">指定情緒</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>06</span>指定情緒</h2>
+<p><b>預覽</b>標誌的字隨收音強度伸縮，反色的短句覆在字上。</p><p><b>解讀</b>短句維持同一高度，讀者才看得出後面的每個字都在用力。</p><p><b>實作</b>「請保持微笑」五字錯峰伸縮，「負面情緒」穿過反色帶。以手勢進度控制波形，全程不開啟麥克風。</p>
+<div class="refs"><a href="https://save.design/element/802fa858-1583-46cf-bc73-78f79b5b1223">c-us.studio ↗</a><a href="./#study06">原文　15 →</a></div></div></article>
+<article id="s07"><figure>
+<canvas data-i="7" data-chapter="16" width="5" height="3" tabindex="0" role="button" aria-label="換個名字，按一下重播，左右鍵逐步移動">換個名字</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>07</span>換個名字</h2>
+<p><b>預覽</b>粒子在影像交替間聚成文字，又重組為下一個詞。</p><p><b>解讀</b>兩個詞共用同一批粒子，替換的瞬間還看得到上一個詞的材料。</p><p><b>實作</b>取樣「野蠻」和「文明」的筆畫，把印點逐一配對。以淡字取代快切照片，倒拖時每個點都循原路返回。</p>
+<div class="refs"><a href="https://save.design/element/aef700da-3fd7-46ad-b9f4-361ecc38b57a">atmos.earth ↗</a><a href="./#study07">原文　16 →</a></div></div></article>
+<article id="s08"><figure>
+<canvas data-i="8" data-chapter="1" width="5" height="3" tabindex="0" role="button" aria-label="無人簽署，按一下重播，左右鍵逐步移動">無人簽署</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>08</span>無人簽署</h2>
+<p><b>預覽</b>拖向表單的紙張會彎曲，兩端與中央的位移不同。</p><p><b>解讀</b>彎曲讓讀者感覺自己正把一件有重量的東西遞交出去。</p><p><b>實作</b>「從未簽署」分成七十個窄面，半途中央拱起，抵達契約後攤平。紙面落定仍沒有一個簽名。</p>
+<div class="refs"><a href="https://save.design/element/e25acfec-1273-40dc-8f71-bc1ab35fc030">leofu.ca ↗</a><a href="./#study08">原文　01 →</a></div></div></article>
+<article id="s09"><figure>
+<canvas data-i="9" data-chapter="19" width="5" height="3" tabindex="0" role="button" aria-label="誰替神發聲，按一下重播，左右鍵逐步移動">誰替神發聲</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>09</span>誰替神發聲</h2>
+<p><b>預覽</b>翻轉的影像平面穿過玻璃字標，同一背景在字內發生偏移。</p><p><b>解讀</b>輪廓像窗，視線卻無法透過它獲得原封不動的資訊。</p><p><b>實作</b>五張字版依次翻面，從「神的啟示」換成「自己的聲音」。用放大偏移的第二次取樣填入「神」，近似玻璃折射。</p>
+<div class="refs"><a href="https://save.design/element/eebb1f0c-7dba-4a2b-904e-d4c4af7771be">alexfrisondeisla.com ↗</a><a href="./#study09">原文　19 →</a></div></div></article>
+<article id="s10"><figure>
+<canvas data-i="10" data-chapter="20" width="5" height="3" tabindex="0" role="button" aria-label="他人降臨，按一下重播，左右鍵逐步移動">他人降臨</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>10</span>他人降臨</h2>
+<p><b>預覽</b>載入時的字母被拉長，接著落入標題位置。</p><p><b>解讀</b>先到的下緣與拖後的上緣讓每個字看起來都在承受重力。</p><p><b>實作</b>「他人即地獄」逐字落下。上下緣使用不同曲線，最後收回同一字高。正文立即可讀，不必等開場播完。</p>
+<div class="refs"><a href="https://save.design/element/672851f9-7802-4934-9136-79095675ecb1">heyadamdesign.co ↗</a><a href="./#study10">原文　20 →</a></div></div></article>
+<article id="s11"><figure>
+<canvas data-i="11" data-chapter="3" width="5" height="3" tabindex="0" role="button" aria-label="集體合照，按一下重播，左右鍵逐步移動">集體合照</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>11</span>集體合照</h2>
+<p><b>預覽</b>字母先跌成一堆，再升起、排齊，回到頁首標誌。</p><p><b>解讀</b>中段的傾倒越不整齊，最後對齊時就越像一場排練。</p><p><b>實作</b>「集體榮譽」四字落在不同高度，短暫互相倚靠，再逐字站正。下方只留下一排「到場」。落點預先編排。</p>
+<div class="refs"><a href="https://save.design/element/68839758-f72d-4077-8969-8c6f3b1778fd">des.obys.agency ↗</a><a href="./#study11">原文　03 →</a></div></div></article>
+<article id="s12"><figure>
+<canvas data-i="12" data-chapter="14" width="5" height="3" tabindex="0" role="button" aria-label="正義遲到，按一下重播，左右鍵逐步移動">正義遲到</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>12</span>正義遲到</h2>
+<p><b>預覽</b>方形作品一張張疊上去，標題從重疊處向外顯現。</p><p><b>解讀</b>先讓遮擋物完整出現，可以把讀者等待的時間寫進句意裡。</p><p><b>實作</b>用「悲劇」「證人」「沉默」等五張字版蓋住標題。前段看得見缺席，後段字版才分開讓正義出場。</p>
+<div class="refs"><a href="https://save.design/element/43caa071-37e6-40de-92b2-e6c675ad4112">callmelord.com ↗</a><a href="./#study12">原文　14 →</a></div></div></article>
+<article id="s13"><figure>
+<canvas data-i="13" data-chapter="9" width="5" height="3" tabindex="0" role="button" aria-label="積讚，按一下重播，左右鍵逐步移動">積讚</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>13</span>積讚</h2>
+<p><b>預覽</b>游標留下散粒，顆粒下墜後堆在字形上。</p><p><b>解讀</b>字面成了能接住東西的地形，動作結束之後仍留下痕跡。</p><p><b>實作</b>沿「不在乎」逐欄找出筆畫頂點，小字和碎點由左至右落下。重播時使用相同位置，倒拖能逐粒收回。</p>
+<div class="refs"><a href="https://save.design/element/0b0d0976-c8c6-474c-a3c9-28844438b30d">glopworld.com ↗</a><a href="./#study13">原文　09 →</a></div></div></article>
+<article id="s14"><figure>
+<canvas data-i="14" data-chapter="0" width="5" height="3" tabindex="0" role="button" aria-label="文明辭典，按一下重播，左右鍵逐步移動">文明辭典</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>14</span>文明辭典</h2>
+<p><b>預覽</b>一句話裡的詞垂直滾動，圓框跟著詞長伸縮。</p><p><b>解讀</b>句法保持原位，替換的詞就很難被忽略。</p><p><b>實作</b>「稱為」前後的詞反向捲動，從謊言與外交換到欺騙與共識，再到剝削與為你好。最後一個詞多佔一格。</p>
+<div class="refs"><a href="https://save.design/element/7257df50-f7bd-401a-9e21-2284b900497e">outlina.ai ↗</a><a href="./#study14">原文　00 →</a></div></div></article>
+<article id="s15"><figure>
+<canvas data-i="15" data-chapter="4" width="5" height="3" tabindex="0" role="button" aria-label="轉發的深處，按一下重播，左右鍵逐步移動">轉發的深處</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>15</span>轉發的深處</h2>
+<p><b>預覽</b>重複的標語沿隧道四壁滑動，遠處縮向同一個中心。</p><p><b>解讀</b>縮小的副本讓觀看者有前進感，內容卻始終回到原句。</p><p><b>實作</b>四面文字用指數比例排列，八層共用消失點。向前拖時近層掠過邊緣，最深處仍只剩一個「我」。</p>
+<div class="refs"><a href="https://save.design/element/8a195fc9-56ff-45ed-8672-8eaca534b9ff">333southwabash.com ↗</a><a href="./#study15">原文　04 →</a></div></div></article>
+<article id="s16"><figure>
+<canvas data-i="16" data-chapter="6" width="5" height="3" tabindex="0" role="button" aria-label="禮貌的窗口，按一下重播，左右鍵逐步移動">禮貌的窗口</canvas>
+<figcaption class="cap">↔ 拖曳<i></i>點按重播</figcaption></figure>
+<div><h2><span>16</span>禮貌的窗口</h2>
+<p><b>預覽</b>游標下的矩形露出另一層畫面，標題在交界處反相。</p><p><b>解讀</b>同一句話保留在窗外，讀者可以同時看到公開說法與私下願望。</p><p><b>實作</b>沿「很高興見到你」移動反白窗口，以「立刻消失」取代底層照片。只有窗口裡的字改變，整句的位置始終固定。</p>
+<div class="refs"><a href="https://save.design/element/8b3b5d0f-f01a-4886-ba05-93b0c722613a">duo-studio.co ↗</a><a href="./#study16">原文　06 →</a></div></div></article></main><footer><p>正文裡的排印跟著閱讀位置移動，這裡則用四秒半展開一遍。想看字是怎麼散開的，可以拖到半途放手，再往回拉。開啟系統的減少動態效果時，這裡只在主動操作後播放。</p>
+<p>另參考 <a href="https://bruno-simon.com/">Bruno Simon</a> 把移動交給讀者的方式，以及 <a href="https://gsapify.com/gsap-animations/">GSAPify</a> 將字與行分批進場的節奏。</p>
+<a href="./">回到《歡迎來到文明社會》 ↑</a></footer>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ const rows=new Map();
+ const view=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     const r=rows.get(e.target);
+     r.visible=e.isIntersecting;
+     if(!r.visible){r.canvas.width=5;r.canvas.height=3;r.last=0;continue}
+     if(!r.seen){r.seen=true;if(!reduce.matches){r.play=true;r.p=0}}
+     r.draw();r.wake();
+   }
+ },{threshold:0});
+ for(const canvas of document.querySelectorAll('canvas')){
+   const id=+canvas.dataset.i,chapter=+canvas.dataset.chapter;
+   const palette=[5,9,15].includes(chapter)?['#f5f0e2','#ae2517','#fff0a8']:
+     [1,2,6,7,13,16,20].includes(chapter)?['#11100f','#f5f0e2','#b52311']:['#f5f0e2','#11100f','#ff5139'];
+   const bar=canvas.nextElementSibling.firstElementChild;
+   let frame=0,drag=null;
+   const r={canvas,p:.63,last:0,visible:false,play:false,
+     draw(){if(!r.visible)return;PrintLab.paint(canvas,id,r.p,palette);bar.style.setProperty('--p',r.p)},
+     wake(){if(!frame&&r.visible&&r.play)frame=requestAnimationFrame(step)}
+   };
+   function size(){if(r.visible){PrintLab.fit(canvas,canvas.clientWidth);r.draw()}}
+   function step(t){
+     frame=0;if(!r.visible||!r.play)return;
+     if(r.last)r.p=Math.min(1,r.p+Math.min(40,t-r.last)/4500);
+     r.last=t;r.draw();r.play=r.p<1;r.wake();
+   }
+   function seek(f){r.play=false;r.last=0;r.p=Math.max(0,Math.min(f,1));r.draw()}
+   function play(f){seek(f);r.play=true;r.wake()}
+   canvas.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0)return;
+     canvas.setPointerCapture(e.pointerId);
+     const {x,width}=canvas.getBoundingClientRect();
+     drag={start:e.clientX,x,width,id:e.pointerId,moved:false};
+   };
+   canvas.onpointermove=e=>{
+     if(!drag||e.pointerId!==drag.id)return;
+     if(Math.abs(e.clientX-drag.start)>4)drag.moved=true;
+     if(drag.moved)seek((e.clientX-drag.x)/drag.width);
+   };
+   canvas.onpointerup=e=>{if(drag?.id===e.pointerId){if(!drag.moved)play(0);drag=null}};
+   canvas.onlostpointercapture=()=>drag=null;
+   canvas.onclick=e=>{if(!e.detail)play(0)};
+   canvas.onkeydown=e=>{
+     if(e.key==='Enter')play(0);
+     else if(e.key===' ')r.play?seek(r.p):play(r.p>=1?0:r.p);
+     else if(e.key==='ArrowLeft')seek(r.p-.025);
+     else if(e.key==='ArrowRight')seek(r.p+.025);
+     else return;
+     e.preventDefault();
+   };
+   rows.set(canvas,r);view.observe(canvas);
+   new ResizeObserver(size).observe(canvas);
+   const original=r.draw;r.draw=()=>{if(canvas.width===5)PrintLab.fit(canvas,canvas.clientWidth);original()};
+ }
+ reduce.addEventListener('change',()=>{for(const r of rows.values())r.play=false});
+});
+</script></body></html>
