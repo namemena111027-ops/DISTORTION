@@ -31,19 +31,22 @@ h2 span{text-wrap:balance;text-align:right}
 .answer b{position:relative;color:var(--r);font-weight:700}
 .answer b:before{content:'';position:absolute;top:-.15em;left:0;right:0;border-top:1px solid;transform-origin:left;transform:scaleX(var(--extent,1))}
 .answer+.answer{margin-top:.75em}
-#end{padding-top:1vh}
-.correction{margin:2vh 0 12vh}
+#ch22{padding-bottom:0}
+#end{padding:0 var(--g) max(5svh,env(safe-area-inset-bottom))}
+.colophon{margin-top:0;padding-top:clamp(24px,4svh,54px)}
+.last-word{white-space:nowrap}
+.passage{display:block}
+.quiet .passage{display:inline}
 .colophon em{display:inline-block;animation:none;transform:none}
-#trace{min-height:3.5em}
-.ink #line,.ink .amend em,.ink .colophon em{color:var(--r)}
+.ink .colophon em{color:var(--r)}
 /* Full-width phrases stay in the paragraph they came from. */
 .prose.composed{padding:0;margin-inline:var(--side)}
-.composed>span:not(.original){position:relative;left:50%;width:100vw;width:100cqw;margin-left:-50vw;margin-left:-50cqw;letter-spacing:normal;user-select:none}
+.composed>span:not(.original,.passage){position:relative;left:50%;width:100vw;width:100cqw;margin-left:-50vw;margin-left:-50cqw;letter-spacing:normal;user-select:none}
 #start{container-type:inline-size}
 .composed .device{display:block}
 .composed .type{line-height:1.2}
 body:not(.quiet) .original{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quiet .composed>span:not(.original){display:none}
+.quiet .composed>span:not(.original,.passage){display:none}
 .quiet .answer b:before{transform:none}
 .quiet .answer{display:block}
 .quiet .prose.pull,.quiet .prose.note,.quiet .answer,.quiet .test{font-size:inherit;font-family:inherit;line-height:inherit;padding:0;margin:1.1em var(--side);width:auto;max-width:none;text-align:left}
@@ -123,7 +126,8 @@ body:not(.quiet) .original{position:absolute;width:1px;height:1px;overflow:hidde
 }
 @media(max-width:360px){nav{gap:9px;font-size:12px}}
 @media print{
- .composed>span:not(.original),.correction,.amend,footer>small,footer>p,nav{display:none!important}
+ .passage{display:inline}
+ .composed>span:not(.original,.passage),nav{display:none!important}
  body:not(.quiet) .original{position:static;clip-path:none;width:auto;height:auto;white-space:normal}
 }
 .press b{width:25%;text-align:center}
