@@ -1,7 +1,15 @@
 'use strict'
 const clamp=x=>Math.min(1,Math.max(0,x))
 const mix=(a,b,p)=>a+(b-a)*p
-function ease(p,a=0,b=1){let u=clamp((p-a)/(b-a));return u*u*(3-2*u)}
+// Cosine shoulders meet a constant middle speed with continuous acceleration.
+function ease(p,a=0,b=1){
+ const u=clamp((p-a)/(b-a)), ramp=.25
+ if(u===0||u===1)return u
+ if(u>=ramp&&u<=1-ramp)return (u-ramp/2)/(1-ramp)
+ const d=Math.min(u,1-u)
+ const edge=(d-ramp/Math.PI*Math.sin(d*Math.PI/ramp))/(2*(1-ramp))
+ return u<.5?edge:1-edge
+}
 const put=(el,s)=>el.style.transform=s
 const at=(x,y,a=0,z=1)=>'translate('+x+'%,'+y+'%) rotate('+a+'deg) scale('+z+')'
 const fade=(el,x)=>el.style.opacity=x
@@ -26,11 +34,22 @@ function install(){
 
  sheets=all('section,footer')
  const title=all('h1 b'),wheel=all('#m2 svg:not(:last-child)'), stamp=$('#m2'), intro=$('#cover')
- const sizes=()=>{acts.forEach(a=>{a.top=a.node.getBoundingClientRect().top+scrollY;a.height=a.node.offsetHeight;a.measure?.()});sheets.forEach(e=>e.y=e.getBoundingClientRect().top+scrollY);queue()}
+ const sizes=()=>{
+  const y=scrollY
+  height=innerHeight
+  range=Math.max(1,document.documentElement.scrollHeight-height)
+  for(const a of acts){
+   const box=(a.node===stamp?intro:a.node).getBoundingClientRect()
+   a.top=box.top+y;a.height=box.height;a.cover=a.node===stamp
+   a.dirty=true;a.measure?.()
+  }
+  sheets.forEach(e=>e.y=e.getBoundingClientRect().top+y)
+  lastY=NaN;queue()
+ }
  const add=(node,draw,measure)=>{
-  const act={node,draw,measure,x:.5,aim:.5,hot:false,v:0}
+  const act={node,draw,measure,x:.5,aim:.5,hot:false,blend:0}
   acts.push(act)
-  if(!node.matches('.whorl')&&!node.querySelector('.tip'))return
+  if(node!==stamp&&!node.matches(interactive))return
   // The control belongs to the paragraph. Its graphic is decorative.
   const keys=node.closest('p')||node
   const reset=()=>{act.hot=false;act.aim=.5;queue()}
@@ -42,12 +61,12 @@ function install(){
   for(const evt of ['pointercancel','pointerleave','lostpointercapture','blur'])node.addEventListener(evt,reset)
   keys.addEventListener('blur',reset)
   keys.addEventListener('keydown',e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+   if(quiet||!['ArrowLeft','ArrowRight'].includes(e.key))return
    e.preventDefault();act.hot=true;act.aim=clamp(act.aim+(e.key==='ArrowLeft'?-.09:.09));queue()
   })
  }
  add(stamp,(p,x,hot)=>{
-   let f=clamp(scrollY/intro.offsetHeight)
+   let f=ease(p)
    wheel.forEach((el,i)=>{
     let a=(i%2?1:-1)*(i*49+f*(92+i*19)+(x-.5)*(24+i*9))
     put(el,'rotate('+a+'deg)')
@@ -55,7 +74,7 @@ function install(){
    put(stamp,'rotate(-13deg) scale('+(1+.25*f)+')')
    title.forEach((b,i)=>{let k=ease(f,i*.027,i*.027+.59);put(b,'translateY('+k*38+'%) scaleY('+(1-k*.45)+')')})
  })
- if(!quiet&&!location.hash&&!scrollY&&!window.didOpen) title.forEach((el,i)=>el.animate([{transform:'translateY(-75%) scaleY(1.68)',opacity:0},{transform:'translateY(0) scaleY(1)',opacity:1}],{duration:760,delay:38*i,easing:'cubic-bezier(.17,.84,.24,1)',fill:'backwards'}))
+ if(!quiet&&!location.hash&&!scrollY&&!window.didOpen) title.forEach((el,i)=>el.animate([{translate:'0 -75%',scale:'1 1.68',opacity:0},{translate:'0 0',scale:'1 1',opacity:1}],{duration:950,delay:42*i,easing:'cubic-bezier(.34,0,.23,1)',fill:'backwards'}))
  window.didOpen=true
  const voices=all('.voices span')
  add($('.chorus'),p=>voices.forEach((v,i)=>{
@@ -70,20 +89,18 @@ function install(){
  }))
  scene(3,(b,p,x,h,el)=>{
   let f=ease(p,.1,.65)-.17*ease(p,.65,.92)
-  el.firstChild.style.width=(94-56*f)+'%'
+  const ratio=(94-56*f)/94
+  put(el.firstChild,'scaleX('+ratio+')')
   b.forEach((v,i)=>{const j=Math.abs(i-(b.length-1)/2)/(b.length/2)
-   put(v,'scale('+(1-f*(.59+j*.14))+','+(1+f*(.24+j*.16))+') skewX('+(i%2?1:-1)*f*4+'deg)')
-   v.style.width=(100/b.length)+'%';v.style.textAlign='center'
+   put(v,'scale('+((1-f*(.59+j*.14))/ratio)+','+(1+f*(.24+j*.16))+') skewX('+(i%2?1:-1)*f*4+'deg)')
   })
  })
- let wordWidths=[]
  scene(9,(b,p,x,h,el)=>{
   let z=ease(p,.508,.682)
   fade(el.children[2],1-ease(z,0,.46));fade(el.children[3],ease(z,.54,1))
   put(el.children[2],at(0,-55*z));put(el.children[3],at(0,55*(1-z)))
-  el.children[1].style.width=(mix(wordWidths[Math.floor(z)],wordWidths[Math.ceil(z)],z%1)+.28*wordWidths[0])+'px'
   b.forEach((v,i)=>put(v,at(-50,-50+110*(i-z))))
- },()=>wordWidths=all('.drum b').map(v=>v.offsetWidth))
+ })
  scene(12,(b,p)=>b.forEach((v,i)=>{
    let u=ease(p,.08+i*.009,.25+i*.009),z=ease(p,.39+i*.006,.63+i*.006),a=i%7-3,c=Math.floor(i/7)-2
    put(v,at(z*z*a*8,z*z*c*8,0,.25+u*.34+z*.52));fade(v,u)
@@ -91,28 +108,23 @@ function install(){
    v.style.borderColor=i===23?'var(--fg)':'rgba(240,66,42,'+(1-z)+')'
  }))
  scene(10,(b,p)=>b.forEach((v,i)=>{
-  let z=(i/9+p*.69)%1
+  let z=(i/9+ease(p)*.69)%1
   v.style.zIndex=i===0?'0':Math.round(z*99)
   v.style.color=i===4?'var(--r)':'var(--fg)'
   put(v,'translate('+Math.sin(8*z)*12+'%,'+((z-.5)*345)+'%) scale('+(.18+2.8*z*z)+')')
   fade(v,ease(z,0,.1)*(1-ease(z,.87,1)))
  }))
  scene(4,(b,p,x,hot)=>b.forEach((v,i)=>{
-  let q=hot?x:p,y=i/31,f=Math.exp(-((y-q)**2)*25)
+  let q=mix(ease(p),x,hot),y=i/31,f=Math.exp(-((y-q)**2)*25)
   put(v,'translateX('+((q-.5)*f*57)+'%) skewX('+((q-.5)*f*25)+'deg)')
   v.style.color=i>16&&i<23?'var(--red)':'inherit'
  }))
- scene(11,(b,p,x,hot,el)=>{
-  let u=ease(p,.2,.7),w=35+u*65
-  let left=(100-w)*(hot?x:.5)
-  el.firstChild.style.clipPath='inset('+(57*(1-u))+'% '+(100-left-w)+'% '+(20*(1-u))+'% '+left+'%)'
-  put(b[0],at(0,-166*u,0,1-.59*u));fade(b[0],1-ease(u,.18,.66))
- })
- let dust=[],base=0
+ const dust=all('.dust i'),dustWord=$('.dust b')
+ let base=0
  scene(8,(b,p,x,hot,el)=>dust.forEach((v,i)=>{
-   let a=(i*17%53)/53,u=ease(p+(hot?.24*(1-Math.abs(a-x)*3):0),.07+a*.4+.15*Math.sin(i*7),.32+a*.42+.08*Math.cos(i*93))
-   put(v,'translate('+((a-.5)*base+(hot?(x-.5)*80*(1-u):0))+'px,'+(-base*(en?.073:.1)-(1-u)*innerHeight*.34-(i%3)*3)+'px) rotate('+((1-u)*i*13+i%9-4)+'deg)')
- }),()=>{dust=all('.dust i');base=$('.dust b').offsetWidth})
+   let a=(i*17%53)/53,u=ease(p+hot*.24*(1-Math.abs(a-x)*3),.07+a*.4+.15*Math.sin(i*7),.32+a*.42+.08*Math.cos(i*93))
+   put(v,'translate('+((a-.5)*base+hot*(x-.5)*80*(1-u))+'px,'+(-base*(en?.073:.1)-(1-u)*height*.34-(i%3)*3)+'px) rotate('+((1-u)*i*13+i%9-4)+'deg)')
+ }),()=>{base=dustWord.offsetWidth})
  scene(7,(b,p)=>b.forEach((v,i)=>{
   let f=ease(p,.33+i*.06,.58+i*.06)
   put(v,'translate('+((i%2?1:-1)*f*112)+'vw,'+((i-1)*93-f*23)+'%) rotate('+([-7,4,-3][i]+f*26)+'deg) scale('+(1+f*.55)+')')
@@ -131,26 +143,32 @@ function install(){
    put(el.lastChild,'translateX('+((1-ease(p,.43,.73))*90)+'vw) rotate(-4deg)')
  })
  scene(15,(b,p)=>b.slice(1).forEach((v,i)=>{
-  let z=clamp((p-i*.085)*2.36),k=z*z
+  let z=clamp((p-i*.085)*2.36),k=ease(z)
   put(v,'translate('+(i%2?1:-1)*(9+k*52)+'vw,'+([-1,1,1,-1,1,-1][i])*(2+k*57)+'svh) scale('+(.06+k*3.6)+') rotate('+(i%2?7:-9)+'deg)')
   fade(v,ease(z,0,.34)*(1-ease(z,.84,1)))
  }))
- let cel=[]
- $('.erode .type>.unit').innerHTML=seq(240,i=>'<i></i>')
- scene(13,(b,p,x,h,el)=>{
-  let u=h?x:clamp(1.5*p-.13)
-  b[0].style.maskImage='linear-gradient(90deg,#000 '+(100*u-16)+'%,transparent '+100*u+'%,#000 '+(100*u+16)+'%)'
-  cel.forEach((v,i)=>{
-   let y=Math.abs((i%24+.5)/24-u),f=Math.max(0,1-y*6)
-   if(f===0&&v.style.opacity==='0')return
-   fade(v,f*(.5+.5*Math.sin(i*281)));put(v,'scale('+(f*1.25)+')')
+ // Ten pixels share the same horizontal distance from the moving cut.
+ const grid=$('.erode .type>.unit')
+ grid.innerHTML=seq(24,col=>'<span class="pixels">'+seq(10,row=>
+  '<i style="opacity:'+(.5+.5*Math.sin((row*24+col)*281)).toFixed(4)+'"></i>')+'</span>')
+ const columns=all('.pixels',grid)
+ scene(13,(b,p,x,h)=>{
+  const u=mix(ease(p,.13/1.5,1.13/1.5),x,h)
+  b[0].style.maskPosition=(100-100*u)+'% 0'
+  columns.forEach((v,i)=>{
+   const f=clamp(1-Math.abs((i+.5)/24-u)*6)
+   if(v.strength===f)return
+   v.strength=f
+   fade(v,f);put(v,'scaleX('+(f*1.25)+')')
   })
- },()=>{cel=all('.erode i');let box=$('.erode b');Object.assign($('.erode .type>.unit').style,{width:box.offsetWidth+'px',height:box.offsetHeight*.74+'px'})})
+ })
  let refuse=all('.prohibit b')
  add($('.prohibit'),p=>refuse.forEach((b,i)=>{let q=ease(p,i*.02,.53+i*.016);put(b,at(0,(1-q)*Math.sin(i*87)*130,(1-q)*Math.cos(i*79)*42))}))
- add($('.pend'),p=>put($('.pend b'),'rotate('+Math.sin(p*9-1.5)*Math.min(innerWidth/innerHeight*32,41)+'deg)'))
+ const bob=$('.pend b')
+ let arc
+ add($('.pend'),p=>put(bob,'rotate('+Math.sin(ease(p)*9-1.5)*arc+'deg)'),()=>{arc=Math.min(innerWidth/height*32,41)})
  scene(16,(b,p,x,h,el)=>{
-   let cut=100*(h?x:1-ease(p,.505,.707))
+   let cut=100*mix(1-ease(p,.505,.707),x,h)
    el.lastChild.style.clipPath='inset(0 0 0 '+cut+'%)'
    el.firstChild.style.clipPath='inset(0 '+(100-cut)+'% 0 0)'
  })
@@ -165,11 +183,11 @@ function install(){
   put(quietLine.children[1],at(0,-80*u));fade(quietLine.children[1],1-.84*u)
   put(quietLine.lastChild,at(0,-70*u,0,.88+.12*u))
  })
- const lovers=all('.couple>span')
+ const lovers=all('.couple>span'),pairs=lovers.map(row=>all('b',row))
  add($('.couple'),p=>lovers.forEach((row,i)=>{
   const u=ease(p,.06+.13*i,.54+.13*i)
   put(row,at((i?1:-1)*(27-27*u),(i?1:-1)*20*(1-u)))
-  all('b',row).forEach((word,j)=>put(word,at(0,(i===j?1:-1)*(1-u)*42,0,.8+.2*u)))
+  pairs[i].forEach((word,j)=>put(word,at(0,(i===j?1:-1)*(1-u)*42,0,.8+.2*u)))
  }))
  const shutter=$('.shutter')
  add(shutter,p=>{
@@ -218,28 +236,59 @@ function install(){
  sizes();queue()
  return sizes
 }
-let resize,prev=0,lastSheet
+let resize,prev=0,lastSheet,height,range,lastY=NaN,measureFrame=0
 function queue(){if(!ticker)ticker=requestAnimationFrame(paint)}
+// Exact solution of a critically damped spring. Retarget without resetting velocity.
+function follow(a,key,target,dt,omega){
+ const velocity=key+'V',d=a[key]-target,v=a[velocity]||0
+ if(!d&&!v)return
+ const k=v+omega*d,decay=Math.exp(-omega*dt)
+ const next=target+(d+k*dt)*decay,speed=(v-k*omega*dt)*decay
+ if(Math.abs(next-target)<.00012&&Math.abs(speed)<.003){
+  a[key]=target;a[velocity]=0
+ }else{
+  a[key]=clamp(next);a[velocity]=speed;queue()
+ }
+}
+function resetAct(a){
+ a.active=a.hot=false;a.aim=a.x=.5
+ a.blend=a.blendV=a.xV=a.pV=0
+}
+const bar=$('header')
 function paint(now){
  ticker=0
- let dt=clamp((now-prev)/30)*.03;prev=now
- let y=scrollY,h=innerHeight
- const cur=sheets.filter(a=>a.y<=y+36).pop()||sheets[0]
- track.style.setProperty('--x',clamp(y/Math.max(1,document.documentElement.scrollHeight-h)))
- if(cur!==lastSheet){
- lastSheet=cur
- $('header').style.setProperty('--bg',cur.classList.contains('ink')?'var(--ink)':cur.classList.contains('rust')?'#b82419':'var(--paper)')
- $('header').style.setProperty('--fg',cur.matches('.ink,.rust')?'var(--paper)':'var(--ink)')
+ const dt=prev?Math.min(.05,(now-prev)/1000):1/60
+ const y=scrollY,h=height
+ if(y!==lastY){
+  lastY=y
+  let cur=sheets[0]
+  for(const sheet of sheets){if(sheet.y>y+36)break;cur=sheet}
+  track.style.setProperty('--x',clamp(y/range))
+  if(cur!==lastSheet){
+   lastSheet=cur
+   bar.style.setProperty('--bg',cur.classList.contains('ink')?'var(--ink)':cur.classList.contains('rust')?'#b82419':'var(--paper)')
+   bar.style.setProperty('--fg',cur.matches('.ink,.rust')?'var(--paper)':'var(--ink)')
+  }
  }
  if(!quiet)for(const a of acts){
-  if(y+h<a.top-24||y>a.top+a.height+24)continue
-  let p=clamp((y+h-a.top)/(h+a.height))
-  if(Math.abs(a.aim-a.x)>.0004||Math.abs(a.v)>.002){
-    a.v+=(a.aim-a.x)*260*dt;a.v*=Math.exp(-20*dt);a.x+=a.v*dt;queue()
-  }else{a.x=a.aim;a.v=0}
-  a.draw(p,a.x,a.hot||Math.abs(a.x-.5)>.01)
+  if(y+h<a.top-24||y>a.top+a.height+24){
+   if(a.active)resetAct(a)
+   continue
+  }
+  const raw=clamp(a.cover?(y-a.top)/a.height:(y+h-a.top)/(h+a.height))
+  const p=a.p,x=a.x,blend=a.blend
+  // Enter at the current scroll position, then keep velocity even on rapid reversals.
+  if(!a.active){a.p=raw;a.pV=0}
+  else follow(a,'p',raw,dt,26)
+  a.raw=raw
+  follow(a,'x',a.aim,dt,24)
+  follow(a,'blend',a.hot?1:0,dt,19)
+  if(!a.active||a.dirty||p!==a.p||x!==a.x||blend!==a.blend)a.draw(a.p,a.x,a.blend)
+  a.dirty=false
+  a.active=true
  }
-
+ prev=ticker?now:0
+ const cur=lastSheet
  if(cur.id==='end'&&Math.sign(distance)!==direction){
   direction=Math.sign(distance)
   $('#trace').textContent='本頁記下的，是你最近一次移動頁面的方向。 '+(direction===0?'尚無紀錄':direction>0?'向下。':'向上。')+' 至於你贊不贊成，紀錄裡沒有這一欄。'
@@ -247,9 +296,14 @@ function paint(now){
 }
 let sy=scrollY,direction=null
 addEventListener('scroll',()=>{if(sy!==scrollY)distance=scrollY-sy;sy=scrollY;queue()},{passive:true})
-addEventListener('resize',()=>resize())
+function measureSoon(){
+ if(!measureFrame)measureFrame=requestAnimationFrame(()=>{measureFrame=0;resize()})
+}
+addEventListener('resize',measureSoon)
+if('ResizeObserver' in window)new ResizeObserver(measureSoon).observe($('#start'))
 const dialog=$('#catalog')
-const controls=all('.tip').map(el=>el.closest('p'))
+const interactive='.smear,.dust,.erode,.xray'
+const controls=all(interactive).map(el=>el.closest('p'))
 const track=$('.track')
 function mode(value,restore=true){
  const axis=innerHeight*.38
@@ -260,17 +314,17 @@ function mode(value,restore=true){
  $('#read').textContent=quiet?'動態':'靜讀'
  $('#read').setAttribute('aria-pressed',String(quiet))
  controls.forEach(p=>{
-   if(quiet){p.removeAttribute('tabindex');p.removeAttribute('aria-description')}
-   else{p.tabIndex=0;p.setAttribute('aria-description','用左右方向鍵移動字面')}
+   if(quiet){p.removeAttribute('tabindex');p.removeAttribute('aria-keyshortcuts')}
+   else{p.tabIndex=0;p.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight')}
  })
  if(restore){
   if(quiet){
-   all('#start [style]').forEach(el=>{
+   all('#m2,#m2 svg,h1 b,.receipt,.receipt ins,.answer b').forEach(el=>{
     for(const prop of ['transform','opacity','--ticks','--extent','--strike','--shut','--censor'])el.style.removeProperty(prop)
    })
    all('#cover b').forEach(el=>el.getAnimations().forEach(anim=>anim.cancel()))
   }
-  for(const a of acts){a.hot=false;a.aim=a.x=.5;a.v=0}
+  acts.forEach(resetAct)
   resize()
   if(item)scrollBy(0,item.getBoundingClientRect().top+part*item.offsetHeight-axis)
   queue()
@@ -293,7 +347,7 @@ line.oninput=()=>{
  $('#firstline').textContent='更正　／　本人'+(line.innerText.trim()||'＿＿')
  $('#firstline').classList.add('new')
  $('h1').classList.add('errata')
- resize()
+ measureSoon()
 }
 line.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();line.blur()}}
 mode(quiet,false)
