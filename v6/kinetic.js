@@ -2,8 +2,8 @@
   'use strict';
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   const root = document.documentElement, menu = $('#contents'), links = all('.list a');
-  const articles = all('article'), fans = all('.fan'), shell = $('.shell'), title = $('h1'), bar = $('.progress');
-  const ending = $('footer em'), current = $('.now'), quiet = $('#quiet'), size = $('#size');
+  const articles = all('article'), title = $('h1'), bar = $('.progress');
+  const current = $('.now'), quiet = $('#quiet'), size = $('#size');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = t => Math.max(0,Math.min(1,t));
   function ease(t){ t=clamp(t); return t*t*(3-2*t) }
@@ -16,13 +16,13 @@
   });
   const accents = all('h2,.petition,.punctum,.verdict,.cry').map(el=>({el}));
   let still = motion.matches, width,height,max,starts,chapter=-1,frame=0,dirty=true;
-  let drag=null, trigger=null, previous=-1, endY=0, intro=[];
+  let drag=null, trigger=null, previous=-1, intro=[];
   const update = () => { if(!frame) frame=requestAnimationFrame(render) };
   function measure(){
     width=root.clientWidth; height=window.innerHeight;
     max=Math.max(1,root.scrollHeight-height);
     const y=window.scrollY, top=el=>el.getBoundingClientRect().top+y;
-    starts=articles.map(top); endY=top($('footer'));
+    starts=articles.map(top);
     for(const row of [...scenes,...accents]){
       row.y=top(row.el);row.h=row.el.offsetHeight;row.at=-1;
       if(row.canvas)row.w=row.canvas.clientWidth;
@@ -74,14 +74,7 @@
   }
   // Time in seconds. Bound both velocity and the integrated time after a missed frame.
   // Reversals change the target, preserving position and velocity.
-  const cover={},tail={},look={pos:.5,speed:0};
-  let aim=.5;
-  const face=$('.top');
-  face.addEventListener('pointermove',e=>{
-    if(still||e.pointerType!=='mouse')return;
-    aim=clamp(e.clientX/width);update();
-  });
-  face.addEventListener('pointerleave',()=>{aim=.5;update()});
+  const cover={};
   let last=0;
   function follow(row,target,dt,limit=.48,k=10){
     if(row.pos===undefined){row.pos=target;row.speed=0}
@@ -123,10 +116,8 @@
     if(still)return;
     if(y<height*1.25){
       const t=follow(cover,clamp(y/height),dt,.6);
-      const angle=38*t+23*(follow(look,aim,dt,.76,7)-.5);
-      if(angle!==previous){
-        previous=angle;
-        shell.style.transform='rotate('+angle+'deg)';
+      if(t!==previous){
+        previous=t;
         title.style.transform='translate3d(0,'+(t*height*.049)+'px,0)';
       }
     }else cover.pos=undefined;
@@ -153,7 +144,6 @@
         e.style.transform='translate3d(0,'+lead*19+'px,0) rotate('+(e.className==='cry'?-4+lead*6:0)+'deg)';
       }
     }
-    if(y+height>endY-60)ending.style.transform='rotate('+54*follow(tail,clamp((max-y)/Math.max(1,max+height-endY)),dt,.48)+'deg)';
   }
 
   function changeLayout(change){
@@ -229,7 +219,6 @@
   }
   root.classList.add('js');setMode(still);render();
   if(!still&&!window.scrollY&&!location.hash&&title.animate){
-    intro=fans.map((f,i)=>f.animate([{transform:'rotate('+[-29,23,-37][i]+'deg) scale(.92)'},{transform:'rotate(0) scale(1)'}],{duration:2180+275*i,easing:'cubic-bezier(.27,.62,.22,1)'}));
     all('h1 b').forEach((el,i)=>{
       intro.push(el.animate([{opacity:.48,transform:'translateY(.14em) scaleY(.86)'},{opacity:1,transform:'none'}],
         {duration:1470+i*170,delay:i*110,fill:'backwards',easing:'cubic-bezier(.26,.63,.23,1)'}));

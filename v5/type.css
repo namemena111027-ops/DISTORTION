@@ -17,7 +17,7 @@ nav{margin-left:auto;display:flex;gap:clamp(20px,2.5vw,50px);font-size:15px}
 nav button{height:44px;display:flex;align-items:center;gap:.65em}
 #toc i{width:1.45em;height:.55em;border-block:1.6px solid}
 dialog{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;background:var(--paper);color:var(--ink);border:none;padding:4vh var(--g);overscroll-behavior:contain}
-dialog[open]{animation:open .42s cubic-bezier(.17,.78,.22,1)}
+dialog[open]{animation:open .525s cubic-bezier(.17,.78,.22,1)}
 @keyframes open{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
 #shut{float:right;padding:8px}#links{margin:5vh 0 3vh;columns:2;column-gap:6vw}
 #links a{display:flex;align-items:baseline;gap:1em;border-top:1px solid;padding:.45em 0;font:700 clamp(25px,2.8vw,60px)/1.4 var(--roman);break-inside:avoid}
@@ -53,7 +53,7 @@ aside{width:fit-content;max-width:86vw;border-left:5px solid var(--r);margin:10v
 aside p{font:bold clamp(24px,2.6vw,55px)/1.56 var(--sans);margin-top:.55em}
 blockquote{font:700 clamp(38px,6vw,136px)/1.38 var(--ming);margin:10vh 8vw;color:var(--red);max-width:14em}
 .alone{display:grid;place-items:center;min-height:72svh;font:700 34px var(--ming)}
-.device{height:calc(var(--size,65svh) + var(--wait,24svh));margin:5svh 0;position:relative}
+.device{height:calc((var(--size,65svh) + var(--wait,24svh) + 100svh) * var(--travel,1) - 100svh);margin:5svh 0;position:relative}
 .lens{position:sticky;top:calc((100svh - var(--size,65svh)) / 2 + 2vh);height:var(--size,65svh);overflow:clip;display:grid;place-items:center}
 .type{position:relative;font:bold min(14vw,25svh)/1.2 var(--sans);display:flex;align-items:center;justify-content:center;white-space:nowrap;width:100%;height:100%;user-select:none}
 .type>*{flex:none}
@@ -252,3 +252,13 @@ h1 em{position:relative;right:auto;bottom:0}
 :lang(en) .mast h1 em{vertical-align:baseline}
 @media(orientation:landscape){:lang(en) .mast h1 span:first-child{word-spacing:.17em}}
 @media(orientation:portrait){:lang(en) .mast h1 span:first-child{word-spacing:.17em}}
+
+/* Reserve the extra scroll distance without stretching any glyph or lens. */
+@media screen {
+ .runway{height:calc((var(--frame) + 100svh) * var(--travel) - 100svh)}
+ .runway > *{position:sticky;top:max(0px,calc((100svh - var(--frame)) / 2))}
+ .runway.opening{height:calc(var(--frame) * var(--travel))}
+ .runway.opening > #cover{position:sticky;top:0}
+}
+.colophon em{display:inline-block;transform:none;animation:none}
+.correction>small,footer>small,aside>small,h2>span{display:block}

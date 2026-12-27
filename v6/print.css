@@ -36,23 +36,18 @@ article,footer{color:var(--fg);background:var(--bg);--bg:var(--coal);--fg:var(--
 .red{--bg:#ae2517;--accent:#fff0a8}
 #ch00{padding-top:0}
 .cover{height:100svh;min-height:620px;display:flex;flex-direction:column;padding:var(--bar) var(--mx) 0;overflow:hidden;position:relative}
-.top{flex:1;display:flex;position:relative;align-items:center}
+.top{flex:1;display:flex;position:relative;align-items:center;justify-content:center}
 .opening{height:clamp(70px,10svh,110px);border-top:1px solid #f5f0e263;font:700 clamp(19px,1.8vw,36px)/1.5 var(--ming)}
 .opening a{display:flex;align-items:center;min-height:44px;font-size:14px}
-h1{position:relative;z-index:1;font:900 min(18.3vw,26svh)/1.04 var(--ming);letter-spacing:-.065em;margin-left:-.04em}
-h1 b{font-weight:900;display:block}
-h1 b:first-of-type{font-size:.505em;letter-spacing:-.045em;margin-bottom:.025em}
+h1{position:relative;z-index:1;font:900 min(22.8vw,37svh)/1.04 var(--ming);letter-spacing:-.065em;margin-left:-.04em}
+h1 b{font-weight:900;display:inline-block}
+h1 b:first-of-type{display:block;font-size:.505em;letter-spacing:-.045em;margin-bottom:.025em}
 h1 span,h2 small{font:600 clamp(14px,1.13vw,22px)/1.4 var(--sans);color:var(--accent);display:flex;align-items:center;gap:1em;letter-spacing:.2em;margin-left:.7em;margin-bottom:1.6em}
 h1 span:after,h2 small:after{content:"";display:block;height:1px;width:5em;background:currentColor}
 h1 small,h2 u{font-size:1em;text-decoration:none}
 h1 small,h2 small u{margin-left:-1em}
 h2 b u{color:var(--accent);font-size:.67em}
-.orbit{position:absolute;right:0;width:min(54vw,78svh);aspect-ratio:1;display:grid;place-items:center;user-select:none;font-size:min(52vw,76svh);pointer-events:none}
-.shell,.fan,.fan i{display:grid;place-items:center;position:absolute;inset:0}
-.fan i{font:italic 900 1em/1 var(--roman);letter-spacing:.03em;color:var(--coal);-webkit-text-stroke:1.25px var(--paper)}
 i[data-w]:before{content:attr(data-w)}
-.f2 i:last-child{color:var(--red);-webkit-text-stroke:1px var(--red)}
-.fan{transform-origin:center}
 #begin{padding-top:12svh}
 .copy{font:500 var(--body)/1.98 var(--ming);letter-spacing:.027em;overflow-wrap:anywhere;line-break:strict}
 .copy p{width:min(32em,85vw);margin:auto;white-space:pre-wrap;text-wrap:pretty}
@@ -81,19 +76,18 @@ h2 b{font-weight:900}
 
 footer{padding:6svh var(--mx)}
 footer p{text-align:center;font:italic 16vw/1 var(--roman);letter-spacing:-.09em;padding-bottom:16svh}
-footer em{color:var(--red);display:inline-block}
+footer em{color:var(--red);display:inline-block;transform:none;animation:none}
 footer>div{border-top:1px solid;padding-top:1.5em;font-size:15px}
 html:not(.js) .stage,.still .stage{display:none}
 .still .copy p{transform:none!important}
 article p,article h2{scroll-margin-top:calc(var(--bar) + 20px)}
 @media(orientation:portrait){
 .cover{min-height:0}
-.top{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-evenly}
-h1{font-size:min(22.8vw,13svh);width:100%}
+
+h1{font-size:min(45vw,25svh)}
 h1 span{margin:0 0 2svh}
 h1 b:first-of-type{margin-bottom:.1em}
-h1 b:nth-of-type(2),h1 b:nth-of-type(3){display:inline-block}
-.orbit{position:relative;width:min(91vw,50svh);font-size:min(87vw,49svh);align-self:center}
+h1 b{display:block}
 .legend{display:none}
 }
 @media(max-width:850px){
@@ -114,15 +108,14 @@ h2 span{font-size:.56em}
 @media(max-width:370px){nav{gap:2vw}.brand{font-size:20px}#open i{width:15px}.opening{font-size:16px}}
 @media(orientation:landscape) and (max-height:690px){
 :root{--bar:48px}.cover{min-height:100svh}.opening{height:13svh;font-size:17px}
-h1{font-size:23svh}h1 span{margin-bottom:2svh;font-size:12px}
-.orbit{width:67svh;font-size:66svh}.stage{height:78svh}
+h1{font-size:min(22.8vw,32svh)}h1 span{margin-bottom:2svh;font-size:12px}
+.stage{height:78svh}
 }
 
 /* Display type. The reading column remains in normal document flow. */
 .large{--body:clamp(23px,1.9vw,33px)}
 .still #quiet{color:#ff6751}
-.still .shell,.still .fan,.still h1,.still h2,.still footer em{transform:none!important}
-.js:not(.still) .shell{will-change:transform}
+.still h1,.still h2,.still footer em{transform:none!important}
 .js:not(.still) .cover h1{will-change:transform}
 h2 b,h2 span{display:block}
 #begin{scroll-margin-top:var(--bar)}
@@ -152,7 +145,7 @@ h2 b,h2 span{display:block}
 .still #contents{animation:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
- header,#contents,.stage,.orbit,.opening a,footer>div{display:none!important}
+ header,#contents,.stage,.opening a,footer>div{display:none!important}
  .cover,.opening,.top{display:block;height:auto;min-height:0;padding:0}
  article,footer,.copy p,h1,h2,mark,h1 span,h2 small{background:white!important;color:black!important;transform:none!important;margin:0!important;width:auto!important;padding:0!important;overflow:visible}
  article{break-before:page}article:first-child{break-before:auto}
