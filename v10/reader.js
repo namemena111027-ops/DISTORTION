@@ -226,12 +226,21 @@ function jumpTo(hash,focus=true){
  const a=chapters[Number(found[2])];if(!a)return;
  if(pending){measure();pending=false;retain=null}
  const scene=found[1]==='s';
- const y=scene?(!still&&!side?place(a,.5):scrollY+a.passage.getBoundingClientRect().top-bar-Math.min(h*.28,190)):a.top-bar;
+ let y=a.top-bar;
+ if(scene){
+  const rect=a.passage.getBoundingClientRect(),textTop=scrollY+rect.top;
+  if(still)y=textTop-bar-Math.min(h*.28,190);
+  else if(!side)y=place(a,.5);
+  else {
+   const upper=textTop-bar-20,lower=textTop+rect.height-h+20;
+   y=Math.min(upper,Math.max(lower,place(a,.5)));
+  }
+ }
  if(focus){let node=scene?a.passage:a.title;node.tabIndex=-1;node.focus({preventScroll:true})}
  scrollTo(0,Math.max(0,y));drawBook(performance.now());remember()
 }
 function go(hash){
- if(location.hash!==hash || location.search)history.pushState(null,'',location.pathname+hash);
+ if(location.hash!==hash || location.search)history.pushState({bookEntry:true},'',location.pathname+hash);
  jumpTo(hash)
 }
 let slide=null;
@@ -306,7 +315,7 @@ function showFilm(i){
 function closeFilm(){
  if(!cinema.open)return;
  run(false);drag=null;cinema.close();
- if(new URLSearchParams(location.search).has('film'))history.replaceState(null,'',location.pathname+location.hash);
+ if(new URLSearchParams(location.search).has('film'))history.replaceState({bookEntry:true},'',location.pathname+location.hash);
  wake()
 }
 function moveScene(step){
@@ -347,6 +356,18 @@ cinema.onkeydown=e=>{
 addEventListener('scroll',()=>{wake();remember()},{passive:true});
 for(const name of ['pointerdown','wheel','touchstart','keydown'])addEventListener(name,()=>retain=null,{passive:true});
 addEventListener('resize',layout,{passive:true});
+// A desktop scene is a grid group with display:contents. A freshly
+// entered fragment has no box for the UA to scroll to. Identify these new
+// fragments separately from Back/Forward, which restore the reader's place.
+function markEntry(){
+ try{history.replaceState({...history.state,bookEntry:true},'')}catch{}
+}
+markEntry();
+addEventListener('hashchange',()=>{
+ if(history.state?.bookEntry)return;
+ if(/^#s[0-9]{2}$/.test(location.hash))jumpTo(location.hash,false);
+ markEntry();
+});
 addEventListener('popstate',()=>{closeMenu(true);closeFilm();wake()});
 addEventListener('pageshow',()=>{layout();remember()});
 document.addEventListener('visibilitychange',()=>{
