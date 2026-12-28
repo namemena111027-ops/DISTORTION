@@ -17,7 +17,7 @@ const fade=(el,x)=>el.style.opacity=x
 const $=s=>document.querySelector(s),all=(s,el=document)=>Array.from(el.querySelectorAll(s))
 const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let quiet=reduce.matches,acts=[],sheets=[],ticker=0,distance=0
+let quiet=reduce.matches,acts=[],sheets=[],ticker=0
 const en=false,t=v=>v.split('|')[0]
 function rings(){
  const words=['本人已詳細閱讀並同意以上所有條款　※　|I HAVE READ AND AGREED TO THE TERMS　※　','為你好・為你好・為你好・|FOR YOUR OWN GOOD ・ ','我自願　我同意　我瞭解　|I AGREE　I UNDERSTAND　','一切後果由本人自行承擔　／　|AT MY OWN RISK　/　','正常　合群　積極　樂觀　|NORMAL ・ SOCIAL ・ POSITIVE ・ ','請勿自行發揮　※　|STICK TO THE SCRIPT　※　','自願自願自願|VOLUNTARY ・ ']
@@ -32,7 +32,7 @@ function rings(){
 function install(){
  rings()
 
- sheets=all('section,footer')
+ sheets=all('section')
  const wheel=all('#m2 svg:not(:last-child)')
  const sizes=()=>{
   const y=scrollY
@@ -250,12 +250,6 @@ function install(){
     fade(inscriptions[i],ease(width,.19,.42))
   })
  })
- const receipt=$('.receipt'),ins=receipt.querySelector('ins')
- add(receipt,p=>{
-   receipt.style.setProperty('--strike',ease(p,.16,.48))
-   const f=ease(p,.36,.65)
-   put(ins,at(-20*(1-f),-46*(1-f),-8*(1-f)));fade(ins,.7+.3*f)
- })
  const quietLine=$('.silence')
  add(quietLine,p=>{
   const u=ease(p,.18,.63)
@@ -363,7 +357,7 @@ function paint(now){
   if(cur!==lastSheet){
    lastSheet=cur
    const title=cur.querySelector('h2')
-   $('.sub').textContent=title?title.textContent.replace(/[A-Z ]+/g,''):cur.id==='end'?'讀者回執':'THE ARCHITECTURE OF REALITY'
+   $('.sub').textContent=title?title.textContent.replace(/[A-Z ]+/g,''):'THE ARCHITECTURE OF REALITY'
    $('#toc span').textContent=title?cur.id.slice(2)+' 目錄':'目錄'
    bar.style.setProperty('--bg',cur.classList.contains('ink')?'var(--ink)':cur.classList.contains('rust')?'#b82419':'var(--paper)')
    bar.style.setProperty('--fg',cur.matches('.ink,.rust')?'var(--paper)':'var(--ink)')
@@ -385,13 +379,8 @@ function paint(now){
   a.active=true
  }
  prev=ticker?now:0
- const cur=lastSheet
- if(cur.id==='end'&&Math.sign(distance)!==direction){
-  direction=Math.sign(distance)
-  $('#trace').textContent='本頁記下的，是你最近一次移動頁面的方向。 '+(direction===0?'尚無紀錄':direction>0?'向下。':'向上。')+' 至於你贊不贊成，紀錄裡沒有這一欄。'
- }
 }
-let sy=scrollY,direction=null,automatic=null,bookmark=null
+let bookmark=null
 const dialog=$('#catalog'),track=$('.track'),interactive='.smear,.dust,.erode,.xray'
 const controls=all(interactive).map(el=>el.closest('p'))
 const markers=all('#cover,h2,.prose,footer')
@@ -431,7 +420,7 @@ function restore(m){
  const center=m.group?.getBoundingClientRect()
  let adjust=center?center.top+center.height*.5-Math.min(m.dy,innerHeight*.62):rc?.height?rc.top-Math.max(head+5,m.axis>innerHeight*.4+1?Math.min(m.dy,innerHeight*.4):m.dy):
    box.top+(m.inBox?box.height*m.frac-Math.min(m.axis,innerHeight*.4):-m.dy)
- if(Math.abs(adjust)>.75){scrollBy(0,adjust);automatic=sy=scrollY}
+ if(Math.abs(adjust)>.75){scrollBy(0,adjust)}
 }
 let idle
 function remember(){
@@ -439,8 +428,7 @@ function remember(){
  idle=setTimeout(()=>{if(!dialog.open&&!document.hidden){bookmark=mark();savePosition(bookmark)}},110)
 }
 addEventListener('scroll',()=>{
- if(sy!==scrollY&&automatic!==scrollY&&width===innerWidth&&height===innerHeight)distance=scrollY-sy
- sy=scrollY;automatic=null;queue();remember()
+ queue();remember()
 },{passive:true})
 let width=innerWidth,documentSize=0,measureInput=false
 for(const event of ['touchmove','wheel','pointerdown','keydown'])addEventListener(event,()=>{
@@ -475,7 +463,7 @@ function mode(value,keep=true){
    resetAct(a)
    if(a.state==='swing')a.state='rest'
    if(quiet)for(const n of [a.node,...all('[style]',a.node)]){
-    for(const key of ['transform','opacity','--extent','--strike','--fill','--ticks','--shut','--weight','--censor','--proof'])n.style.removeProperty(key)
+    for(const key of ['transform','opacity','--extent','--fill','--ticks','--shut','--weight','--censor','--proof'])n.style.removeProperty(key)
    }
   }
   if(quiet)all('#m2 svg:not(:last-child)').forEach((el,i)=>put(el,'rotate('+((i%2?1:-1)*i*49)+'deg)'))
@@ -522,7 +510,7 @@ function moveCurtain(goal){
 toc.onclick=()=>{
  const current=sheets.filter(a=>a.y<=scrollY+head+1).pop()||sheets[0]
  links.forEach(link=>link.removeAttribute('aria-current'))
- const link=links.find(l=>l.hash==='#'+current.id)||links.at(current.id==='end'?-1:0)
+ const link=links.find(l=>l.hash==='#'+current.id)||links[0]
  link.setAttribute('aria-current','location')
  if(!dialog.open)dialog.showModal()
  if(!curtain.frame)link.scrollIntoView({block:'nearest'})
@@ -542,28 +530,6 @@ $('#links').onclick=e=>{
  if(location.hash!==a.hash)history.pushState(null,'',a.hash)
  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()
 }
-const line=$('#line'),original=line.textContent,lead=$('#firstline'),signature=lead.textContent
-let signed=original
-function accept(value,message){
- signed=value
- const changed=signed!==original
- lead.textContent=changed?'更正　／　本人'+(signed.trim()||'＿＿'):signature
- lead.classList.toggle('new',changed)
- $('h1').classList.toggle('errata',changed)
- $('#status').textContent=message
- measureSoon()
-}
-line.oninput=()=>{$('#status').textContent='';measureSoon()}
-line.onkeydown=e=>{
- if(e.isComposing)return
- if(e.key==='Enter'){e.preventDefault();accept(line.innerText,'已更正');line.blur()}
- if(e.key==='Escape'){e.preventDefault();line.textContent=signed;$('#status').textContent='已取消';line.blur()}
-}
-$('#actions').hidden=false
-$('#commit').onclick=()=>accept(line.innerText,'已更正')
-$('#undo').onclick=()=>{line.textContent=signed;$('#status').textContent='已取消'}
-$('#reset').onclick=()=>{line.textContent=original;accept(original,'已還原')}
-$('.colophon a').onclick=()=>{if(line.innerText!==signed)accept(line.innerText,'已更正')}
 for(const btn of all('button,a')){
  let origin,dragged=false
  btn.addEventListener('click',e=>{if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation()}dragged=false},true)
@@ -585,7 +551,7 @@ document.addEventListener('visibilitychange',()=>{
   for(const a of acts){resetAct(a);if(a.state==='swing')a.state='rest'}
  }else measureSoon()
 })
-// Record the reading anchor only in this history entry, never the reply.
+// Record the reading anchor only in this history entry.
 function savePosition(m=mark()){
  if(dialog.open)return
  if(!m){if(history.state?.folio)history.replaceState({...history.state,folio:null},"");return}
@@ -607,6 +573,6 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'&&history.state
   if(!node)return
   if(saved.quiet&&!quiet)mode(true)
   scrollBy(0,node.getBoundingClientRect().top-saved.top)
-  sy=automatic=scrollY;remember()
+  remember()
  }),{once:true})
 }

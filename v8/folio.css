@@ -31,11 +31,11 @@ h2 span{text-wrap:balance;text-align:right}
 .answer b{position:relative;color:var(--r);font-weight:700}
 .answer b:before{content:'';position:absolute;top:-.15em;left:0;right:0;border-top:1px solid;transform-origin:left;transform:scaleX(var(--extent,1))}
 .answer+.answer{margin-top:.75em}
-#end{padding-top:1vh}
-.correction{margin:2vh 0 12vh}
+#ch22{padding-bottom:0}
+#end{padding-top:0}
+#end .colophon{margin-top:0}
 .colophon em{display:inline-block;animation:none;transform:none}
-#trace{min-height:3.5em}
-.ink #line,.ink .amend em,.ink .colophon em{color:var(--r)}
+.ink .colophon em{color:var(--r)}
 /* Full-width phrases stay in the paragraph they came from. */
 .prose.composed{padding:0;margin-inline:var(--side)}
 .composed>span:not([hidden]){position:relative;left:50%;width:100vw;width:100cqw;margin-left:-50vw;margin-left:-50cqw;letter-spacing:normal;user-select:none}
@@ -116,7 +116,7 @@ h2 span{text-wrap:balance;text-align:right}
 }
 @media(max-width:360px){nav{gap:9px;font-size:12px}}
 @media print{
- .composed>span,.correction,.amend,footer>small,footer>p,nav{display:none!important}
+ .composed>span,nav{display:none!important}
 }
 .press b{width:25%;text-align:center}
 .press .type>.unit{width:94%;display:flex;align-items:center;justify-content:space-between;border-inline:.035em solid var(--r);height:1.63em;padding-inline:.04em}
@@ -272,10 +272,6 @@ header{transition:none}
 .prose>.love{gap:0;font-size:14.5vw;padding-block:.8em;overflow:visible}
 .prose>.unbound{gap:1.75em;font-size:max(17px,3.7vw);overflow:visible}
 .prose>.majority{font-size:max(17px,4.15vw)}
-.receipt{font-size:min(11.8vw,23svh)}
-#actions{margin:1.1em 0}
-#actions button{min-height:44px;padding:0 .6em;border:1px solid;margin:0 .38em .35em 0}
-#status{min-height:1.6em;display:block;color:var(--r)}
 button.down,a.down{color:var(--red);text-decoration:underline;text-underline-offset:.25em}
 .ink button.down{color:var(--r)}
 #catalog::backdrop{background:transparent}
@@ -302,7 +298,6 @@ button.down,a.down{color:var(--red);text-decoration:underline;text-underline-off
 .chapter .press .lens{overflow:clip}
 
 @media(max-width:700px){.chapter .prose.note{font-size:1.3125rem}}
-@media print{#actions,#status{display:none!important}}
 
 #catalog[open]{animation:none}
 .rust .stack .type strong{text-decoration:none}

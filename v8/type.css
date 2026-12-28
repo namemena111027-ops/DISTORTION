@@ -109,22 +109,13 @@ blockquote{font:700 clamp(38px,6vw,136px)/1.38 var(--ming);margin:10vh 8vw;color
 .xray{--wait:45svh}
 .xray .type>div{position:absolute;inset:5% 0 13%;display:grid;place-items:center;font:900 min(18vw,19svh)/1.38 var(--ming);text-align:center}
 .xray .type>div+div{background:var(--r);color:var(--ink);-webkit-text-stroke:.01em var(--ink)}
-.correction{margin:18vh var(--g) 0;padding-top:2em;border-top:1px solid}
-.receipt{font:700 min(13vw,24svh)/1.4 var(--ming);letter-spacing:-.07em;margin:5vh 0;white-space:nowrap}
-.receipt s{color:var(--r);text-decoration:none;position:relative}
-.receipt s:after{content:"";position:absolute;top:54%;left:0;width:100%;height:.05em;background:var(--fg);transform:rotate(-10deg) scaleX(var(--strike,0));transform-origin:left}
-.receipt ins{text-decoration:none;display:inline-block}
-.correction p,footer p{font-size:clamp(17px,1.7vw,29px);line-height:1.75;margin-top:.5em}
 footer{padding:14vh var(--g) 4vh}
-.amend{font:700 10vw/1.6 var(--ming);letter-spacing:-.04em;margin:5vh 0}
-#line{border-bottom:.045em solid;cursor:text;overflow-wrap:anywhere;color:var(--red);white-space:pre-wrap}
-#line:empty:before{content:'　　　'}
 .colophon{border-top:1px solid;margin-top:18vh;padding-top:2em;display:flex;align-items:baseline;justify-content:space-between;gap:1.5em;flex-wrap:wrap}
 .colophon a{font:italic 5vw/1 var(--roman)}
 :lang(en) .mast h1{font:900 min(11vw,18svh)/.89 var(--roman);letter-spacing:-.105em}
 :lang(en) .mast h1 span:first-child{font-size:.81em}
 :lang(en) .mast h1 em{margin-left:.22em}
-:lang(en) .text,:lang(en) blockquote,:lang(en) .amend{font-family:var(--roman);line-height:1.5;letter-spacing:-.018em}
+:lang(en) .text,:lang(en) blockquote{font-family:var(--roman);line-height:1.5;letter-spacing:-.018em}
 :lang(en) .text{font-size:clamp(23px,2.5vw,42px);width:min(87%,26em)}
 :lang(en) .type,:lang(en) .type>b,:lang(en) .type strong,:lang(en) .xray .type>div{font-family:var(--roman)}
 :lang(en) .heap b{font-size:min(8.8vw,15vh)}
@@ -137,8 +128,6 @@ footer{padding:14vh var(--g) 4vh}
 :lang(en) .erode .type>b{font-size:min(32vw,38svh)}
 :lang(en) .prohibit{font:900 8.8vw var(--roman)}
 :lang(en) .xray .type>div{font-size:min(14vw,19svh)}
-:lang(en) .receipt{font:700 8.1vw/1.5 var(--roman)}
-:lang(en) .amend{font-size:9vw}
 @media(max-aspect-ratio:11/10) and (orientation:portrait),(max-width:700px) and (orientation:portrait){
 #cover{min-height:680px}
 .poster{display:block;--unit:min(1vw,.513svh)}
@@ -201,7 +190,6 @@ h1{font-size:min(19vw,28svh)}
 .quiet .frame .type b,.quiet .tip{display:none}
 .quiet .device,.quiet .whorl,.quiet .type{cursor:auto}
 .quiet .alone,.quiet .prohibit,.quiet .pend{min-height:0;height:auto;margin-block:12vh}
-.quiet .receipt s:after{--strike:1}
 @media print{header,.device .lens{display:none}section,footer{padding-block:2em}.device{height:auto;margin:2em}.plain{display:block}body{print-color-adjust:exact}p{break-inside:avoid}}
 .whorl{width:min(49.6vw,76svh);right:0}
 .mast small span,h2 small:before{font-family:var(--ming)}
@@ -221,9 +209,6 @@ h1 em{position:relative;right:auto;bottom:0}
 }
 @media(orientation:landscape) and (max-height:700px){.whorl{width:min(49vw,69svh)}h1{font-size:min(19vw,28svh)}}
 #firstline{min-width:0}
-#firstline.new{color:var(--red);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}
-.errata span:last-child{position:relative}
-.errata span:last-child:after{content:'';position:absolute;height:.05em;background:var(--red);width:100%;left:0;top:54%;transform:rotate(-11deg)}
 .chorus{position:relative;isolation:isolate;overflow:clip;display:grid;place-items:center;height:clamp(600px,108svh,1080px);background:var(--paper)}
 .chorus>div,.chorus p{grid-area:1/1}
 .chorus>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
